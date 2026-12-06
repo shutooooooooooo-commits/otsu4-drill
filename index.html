@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>乙4 合格ドリル</title>
+<meta name="description" content="危険物取扱者乙種第4類（乙4）の合格ドリル。全253問＋模試＋計算ドリル＋暗記パック。">
+<meta name="theme-color" content="#14213d">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="乙4ドリル">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{
+  --ink:#1a2332; --muted:#5b6b82; --bg:#eef1f6; --card:#ffffff;
+  --navy:#14213d; --accent:#fca311; --line:#d8dee9;
+  --law:#2563eb; --phys:#0e9594; --prop:#e4572e;
+  --ok:#2e7d32; --okbg:#e6f4ea; --ng:#c62828; --ngbg:#fdecea;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+html{font-size:17px;}
+body{margin:0; font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif; background:var(--bg); color:var(--ink); padding-bottom:calc(76px + env(safe-area-inset-bottom));}
+header{position:sticky; top:0; z-index:20; background:var(--navy); color:#fff; padding:calc(10px + env(safe-area-inset-top)) 16px 10px; display:flex; align-items:center; gap:10px;}
+header .ttl{font-size:1.15rem; font-weight:800; letter-spacing:.02em;}
+header .sub{font-size:.72rem; color:#c8d2e4; margin-left:auto; text-align:right; line-height:1.3;}
+main{max-width:760px; margin:0 auto; padding:14px 12px 20px;}
+.view{display:none;}
+.view.active{display:block;}
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:16px; margin-bottom:14px;}
+h2{font-size:1.05rem; margin:0 0 10px;}
+h3{font-size:.95rem; margin:16px 0 8px;}
+p{line-height:1.65;}
+.small{font-size:.82rem; color:var(--muted);}
+.countdown{display:flex; align-items:baseline; gap:10px;}
+.countdown .days{white-space:nowrap; font-size:2.4rem; font-weight:800; color:var(--navy); line-height:1;}
+.countdown .days small{font-size:1rem; font-weight:700;}
+.bar-row{margin:10px 0;}
+.bar-head{display:flex; justify-content:space-between; font-size:.9rem; margin-bottom:4px;}
+.bar-head .nm{font-weight:700;}
+.bar{position:relative; height:16px; margin-top:17px; background:#e8ecf3; border-radius:8px; overflow:visible;}
+.bar .fill{position:absolute; left:0; top:0; bottom:0; border-radius:8px;}
+.bar .tick{position:absolute; left:60%; top:-3px; bottom:-3px; width:3px; background:var(--ng); border-radius:2px;}
+.bar .tick span{position:absolute; top:-1.15em; right:-1.4em; font-size:.62rem; color:var(--ng); font-weight:700; white-space:nowrap;}
+.fill.law{background:var(--law);} .fill.phys{background:var(--phys);} .fill.prop{background:var(--prop);}
+.fill.under{background:repeating-linear-gradient(45deg,#e0a800,#e0a800 8px,#c78f00 8px,#c78f00 16px);}
+button{font:inherit; cursor:pointer;}
+.btn{display:block; width:100%; padding:15px 16px; margin:8px 0; border-radius:12px; border:1px solid var(--line); background:var(--card); font-size:1rem; font-weight:700; color:var(--ink); text-align:center;}
+.btn.primary{background:var(--navy); color:#fff; border-color:var(--navy);}
+.btn.accent{background:var(--accent); color:#14213d; border-color:var(--accent);}
+.btn.ghost{background:transparent;}
+.btn:disabled{opacity:.45; cursor:default;}
+.btn-row{display:flex; gap:8px;}
+.btn-row .btn{flex:1;}
+select,input[type=text]{width:100%; font:inherit; padding:13px 12px; border:1px solid var(--line); border-radius:10px; background:#fff; margin:4px 0 10px;}
+label.flabel{font-size:.85rem; font-weight:700; color:var(--muted); display:block; margin-top:8px;}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin:6px 0 4px;}
+.chip{padding:10px 14px; border-radius:999px; border:1px solid var(--line); background:#fff; font-size:.92rem; font-weight:700;}
+.chip.on{background:var(--navy); color:#fff; border-color:var(--navy);}
+.qmeta{display:flex; flex-wrap:wrap; gap:6px; align-items:center; margin-bottom:8px;}
+.tag{display:inline-block; font-size:.7rem; font-weight:700; padding:3px 8px; border-radius:999px; background:#e8ecf3; color:var(--muted);}
+.tag.subj{color:#fff;}
+.tag.subj.law{background:var(--law);} .tag.subj.phys{background:var(--phys);} .tag.subj.prop{background:var(--prop);}
+.qtext{font-size:1.08rem; font-weight:700; line-height:1.6; margin:6px 0 14px; white-space:pre-wrap;}
+.choice{display:block; width:100%; text-align:left; padding:15px 14px; margin:8px 0; border-radius:12px; border:2px solid var(--line); background:#fff; font-size:1rem; line-height:1.5;}
+.choice .no{display:inline-block; font-weight:800; margin-right:8px; color:var(--muted);}
+.choice.picked{border-color:var(--navy);}
+.choice.correct{border-color:var(--ok); background:var(--okbg);}
+.choice.wrong{border-color:var(--ng); background:var(--ngbg);}
+.choice.dim{opacity:.55;}
+.expl{display:none; margin-top:12px; padding:13px 14px; border-radius:12px; background:#f2f6ff; border:1px solid #cfddf7; line-height:1.65; font-size:.95rem; white-space:pre-wrap;}
+.expl.show{display:block;}
+.verdict{font-weight:800; font-size:1.05rem; margin:10px 0 2px;}
+.verdict.ok{color:var(--ok);} .verdict.ng{color:var(--ng);}
+.progress{height:8px; background:#e8ecf3; border-radius:4px; overflow:hidden; margin:8px 0;}
+.progress>div{height:100%; background:var(--accent); transition:width .25s;}
+.timer{font-variant-numeric:tabular-nums; font-weight:800; font-size:1.05rem;}
+.timer.warn{color:var(--ng);}
+.navgrid{display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin:10px 0;}
+.navgrid button{padding:9px 0; border-radius:8px; border:1px solid var(--line); background:#fff; font-size:.85rem; font-weight:700;}
+.navgrid button.answered{background:var(--navy); color:#fff; border-color:var(--navy);}
+.navgrid button.current{outline:3px solid var(--accent);}
+table{border-collapse:collapse; width:100%; font-size:.85rem; margin:8px 0 12px;}
+th,td{border:1px solid var(--line); padding:7px 8px; text-align:left; line-height:1.45; vertical-align:top;}
+th{background:#eef2f9; font-weight:700;}
+td.num,th.num{text-align:right; font-variant-numeric:tabular-nums;}
+.scrollx{overflow-x:auto; -webkit-overflow-scrolling:touch;}
+.kv{display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px dashed var(--line);}
+.kv:last-child{border-bottom:none;}
+.pass{color:var(--ok); font-weight:800;} .fail{color:var(--ng); font-weight:800;}
+.review-item{border-top:1px solid var(--line); padding:12px 0;}
+.review-item:first-of-type{border-top:none;}
+.bm-btn{margin-left:auto; border:none; background:transparent; font-size:1.25rem; padding:4px 6px; color:#b8c2d4;}
+.bm-btn.on{color:var(--accent);}
+nav.tabbar{position:fixed; left:0; right:0; bottom:0; z-index:30; background:#fff; border-top:1px solid var(--line); display:flex; padding-bottom:env(safe-area-inset-bottom);}
+nav.tabbar button{flex:1; border:none; background:transparent; padding:9px 2px 7px; font-size:.72rem; font-weight:700; color:var(--muted); display:flex; flex-direction:column; align-items:center; gap:2px;}
+nav.tabbar button .ic{font-size:1.15rem; line-height:1;}
+nav.tabbar button.on{color:var(--navy);}
+.memo-sec{display:none;} .memo-sec.active{display:block;}
+.note{background:#fff8e6; border:1px solid #f0d48a; border-radius:10px; padding:10px 12px; font-size:.88rem; line-height:1.6; margin:10px 0;}
+ul.tight{margin:6px 0; padding-left:1.2em; line-height:1.6;}
+</style>
+</head>
+<body>
+<header>
+  <div class="ttl">乙4 合格ドリル</div>
+  <div class="sub">危険物取扱者 乙種第4類<br>試験日 2027年3月6日（土）</div>
+</header>
+<main>
+
+<!-- ============ ホーム ============ -->
+<section id="view-home" class="view active">
+  <div class="card">
+    <div class="countdown"><div class="days"><span id="cd-days">-</span><small> 日</small></div><div>試験まであと<br><span class="small">2027年3月6日（土）・香川大学創造工学部</span></div></div>
+    <p class="small" style="margin:8px 0 0;">申込期間：2027年1月13日（水）〜1月22日（金）・電子申請・受験料5,300円</p>
+  </div>
+  <div class="card">
+    <h2>科目別 正答率（足切りライン 60%）</h2>
+    <div id="home-subjects"></div>
+    <p class="small">本番は各科目60%以上が必須（法令9/15・物理化学6/10・性質消火6/10）。合計点が高くても1科目でも割ると不合格。</p>
+  </div>
+  <div class="card">
+    <h2>今日のメニュー</h2>
+    <button class="btn primary" data-go="drill">✏️ ドリル（全253問）</button>
+    <button class="btn" data-go="mock">📝 模試（35問・2時間）</button>
+    <button class="btn" data-go="calc">🧮 計算ドリル</button>
+    <button class="btn" data-go="memo">📖 暗記パック</button>
+    <div class="kv"><span>解いた問題（種類）</span><strong id="home-total">-</strong></div>
+    <div class="kv"><span>全体の正答率</span><strong id="home-acc">-</strong></div>
+  </div>
+</section>
+
+<!-- ============ ドリル設定 ============ -->
+<section id="view-drill" class="view">
+  <div class="card">
+    <h2>ドリル設定</h2>
+    <label class="flabel">科目</label>
+    <div class="chips" id="drill-subject">
+      <button class="chip on" data-v="all">全科目</button>
+      <button class="chip" data-v="法令">法令</button>
+      <button class="chip" data-v="物理化学">物理化学</button>
+      <button class="chip" data-v="性質消火">性質消火</button>
+    </div>
+    <label class="flabel">論点（タグ）</label>
+    <select id="drill-topic"><option value="all">すべての論点</option></select>
+    <label class="flabel">出題モード</label>
+    <div class="chips" id="drill-mode">
+      <button class="chip on" data-v="normal">通常</button>
+      <button class="chip" data-v="wrong">誤答だけ</button>
+      <button class="chip" data-v="new">未演習だけ</button>
+      <button class="chip" data-v="bookmark">しおり</button>
+    </div>
+    <label class="flabel">問題数</label>
+    <div class="chips" id="drill-count">
+      <button class="chip on" data-v="10">10問</button>
+      <button class="chip" data-v="20">20問</button>
+      <button class="chip" data-v="0">無制限</button>
+    </div>
+    <p class="small" id="drill-match">対象：- 問</p>
+    <button class="btn primary" id="drill-start">ドリル開始</button>
+  </div>
+</section>
+
+<!-- ============ セッション（ドリル/模試共通） ============ -->
+<section id="view-session" class="view">
+  <div class="card">
+    <div style="display:flex; align-items:center; gap:10px;">
+      <strong id="sess-title">ドリル</strong>
+      <span class="small" id="sess-count"></span>
+      <span class="timer" id="sess-timer" style="margin-left:auto; display:none;"></span>
+    </div>
+    <div class="progress"><div id="sess-bar" style="width:0%"></div></div>
+    <div class="qmeta" id="sess-meta"></div>
+    <div class="qtext" id="sess-q"></div>
+    <div id="sess-choices"></div>
+    <div class="verdict" id="sess-verdict"></div>
+    <div class="expl" id="sess-expl"></div>
+    <div id="sess-navgrid" class="navgrid" style="display:none;"></div>
+    <button class="btn primary" id="sess-next" style="display:none;">次の問題へ</button>
+    <div class="btn-row">
+      <button class="btn ghost" id="sess-quit">やめる</button>
+      <button class="btn accent" id="sess-finish" style="display:none;">採点する</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 結果 ============ -->
+<section id="view-result" class="view">
+  <div class="card" id="result-body"></div>
+</section>
+
+<!-- ============ 模試 ============ -->
+<section id="view-mock" class="view">
+  <div class="card">
+    <h2>模擬試験（本番形式）</h2>
+    <p>35問・制限時間2時間・五肢択一。構成は本番どおり <strong>法令15問／物理化学10問／性質消火10問</strong>。途中で答えは表示されず、最後に科目別60%ラインで合否判定します。</p>
+    <div class="kv"><span>法令</span><strong>15問中 9問以上で合格</strong></div>
+    <div class="kv"><span>物理化学</span><strong>10問中 6問以上で合格</strong></div>
+    <div class="kv"><span>性質消火</span><strong>10問中 6問以上で合格</strong></div>
+    <button class="btn primary" id="mock-start">模試を開始（35問）</button>
+    <p class="small">問題は全253問から毎回ランダムに抽選されます。</p>
+  </div>
+</section>
+
+<!-- ============ 計算ドリル ============ -->
+<section id="view-calc" class="view">
+  <div class="card">
+    <h2>計算ドリル</h2>
+    <p class="small">数値は毎回ランダム生成。答えの暗記ではなく手順を身体に入れるためのドリル。</p>
+    <div class="chips" id="calc-type">
+      <button class="chip on" data-v="mix">おまかせ</button>
+      <button class="chip" data-v="vapor">蒸気比重</button>
+      <button class="chip" data-v="multiple">指定数量の倍数</button>
+      <button class="chip" data-v="heat">比熱・熱量</button>
+    </div>
+    <div class="kv"><span>計算ドリル成績</span><strong id="calc-stat">-</strong></div>
+    <button class="btn primary" id="calc-start">問題を出す</button>
+    <div id="calc-area" style="display:none;">
+      <div class="qtext" id="calc-q"></div>
+      <div id="calc-choices"></div>
+      <div class="verdict" id="calc-verdict"></div>
+      <div class="expl" id="calc-expl"></div>
+      <button class="btn primary" id="calc-next" style="display:none;">次の問題</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 暗記 ============ -->
+<section id="view-memo" class="view">
+  <div class="card">
+    <h2>暗記パック</h2>
+    <p class="small">収録値は一次資料・試験教材標準値で裏取り済みの「確定値」のみ。原則は「暗記してから解く」ではなく「解いて間違えた数値をその場でこの表に戻って確認する」ループ。</p>
+    <div class="chips" id="memo-tabs">
+      <button class="chip on" data-v="m1">① 指定数量</button>
+      <button class="chip" data-v="m2">② 物性値</button>
+      <button class="chip" data-v="m3">③ 例外カード</button>
+      <button class="chip" data-v="m4">④ 期限</button>
+      <button class="chip" data-v="m5">⑤ 引火点の境目</button>
+    </div>
+
+    <div class="memo-sec active" id="memo-m1">
+      <h3>① 指定数量の一枚表</h3>
+      <div class="scrollx"><table>
+        <tr><th>品名</th><th class="num">非水溶性</th><th class="num">水溶性</th><th>少量危険物の下限（指定数量の1/5）</th></tr>
+        <tr><td>特殊引火物</td><td class="num">50L</td><td>（区別なし）</td><td>10L</td></tr>
+        <tr><td>第1石油類</td><td class="num">200L</td><td class="num">400L</td><td>40L ／ 80L</td></tr>
+        <tr><td>アルコール類</td><td class="num">400L</td><td>（区別なし）</td><td>80L</td></tr>
+        <tr><td>第2石油類</td><td class="num">1,000L</td><td class="num">2,000L</td><td>200L ／ 400L</td></tr>
+        <tr><td>第3石油類</td><td class="num">2,000L</td><td class="num">4,000L</td><td>400L ／ 800L</td></tr>
+        <tr><td>第4石油類</td><td class="num">6,000L</td><td>（区別なし）</td><td>1,200L</td></tr>
+        <tr><td>動植物油類</td><td class="num">10,000L</td><td>（区別なし）</td><td>2,000L</td></tr>
+      </table></div>
+      <h3>規則性（丸暗記の量を減らす）</h3>
+      <ul class="tight">
+        <li><strong>水溶性＝非水溶性のちょうど2倍</strong>。ただし水溶性/非水溶性の区別があるのは第1〜第3石油類だけ。</li>
+        <li>品名順に単調増加する（引火点が低い＝危険＝指定数量が小さい）。</li>
+        <li>指定数量の1/5以上・1未満は「少量危険物」として市町村条例の届出対象。</li>
+        <li>倍数＝貯蔵量÷指定数量。複数品名は倍数を合計する。</li>
+        <li>単位は第4類だけリットル（L）。他類はキログラム（kg）。</li>
+      </ul>
+      <h3>語呂（実在の覚え方・出典付き）</h3>
+      <ul class="tight">
+        <li>品名の並び順：<strong>「とく・いち・ある・に・さん・よん・どう」</strong>（特殊引火物→第1石油類→アルコール類→第2石油類→第3石油類→第4石油類→動植物油類）</li>
+        <li>指定数量の頭数字 5・2・4・1・2・6・10 → <strong>「午後に試飲、二次会は六人で十」</strong>（午=特殊引火物50／後に=第1石油類200／試=アルコール類400／飲=第2石油類1,000／二次会は=第3石油類2,000／六人で=第4石油類6,000／十=動植物油類10,000）</li>
+      </ul>
+      <p class="small">出典：car-info.tokyo「指定数量の覚え方」（同サイトの自作語呂として公開されているもの）</p>
+      <button class="btn" data-drill-topic="指定数量">指定数量のドリルへ</button>
+    </div>
+
+    <div class="memo-sec" id="memo-m2">
+      <h3>② 品名別物性の一枚表（確定値のみ）</h3>
+      <div class="scrollx"><table>
+        <tr><th>物質（品名）</th><th>引火点</th><th>発火点</th><th class="num">液比重</th><th class="num">蒸気比重</th><th>燃焼範囲(vol%)</th></tr>
+        <tr><td>ジエチルエーテル（特殊引火物）</td><td>−45℃</td><td>約160℃</td><td class="num">0.71</td><td class="num">2.6</td><td>1.9〜36</td></tr>
+        <tr><td>二硫化炭素（特殊引火物）</td><td>−30℃</td><td>約90℃</td><td class="num"><strong>1.26</strong></td><td class="num">2.6</td><td>1.3〜50</td></tr>
+        <tr><td>ガソリン（第1石油類・非水溶性）</td><td>−40℃以下</td><td>約300℃</td><td class="num">0.65〜0.75</td><td class="num">3〜4</td><td>1.4〜7.6</td></tr>
+        <tr><td>ベンゼン（第1石油類・非水溶性）</td><td>−11℃</td><td>約498℃</td><td class="num">0.88</td><td class="num">約2.7</td><td>—</td></tr>
+        <tr><td>アセトン（第1石油類・水溶性）</td><td>約−20℃前後 ※1</td><td>約465℃</td><td class="num">0.79</td><td class="num">2.0</td><td>—</td></tr>
+        <tr><td>メタノール（アルコール類）</td><td>11℃</td><td>約385℃</td><td class="num">0.79</td><td class="num">1.1</td><td>—</td></tr>
+        <tr><td>エタノール（アルコール類）</td><td>13℃</td><td>約363℃</td><td class="num">0.79</td><td class="num">1.6</td><td>3.3〜19</td></tr>
+        <tr><td>灯油（第2石油類・非水溶性）</td><td>40℃以上 ※2</td><td>約220℃</td><td class="num">0.78〜0.85</td><td class="num">4.5</td><td>1.1〜6.0</td></tr>
+        <tr><td>軽油（第2石油類・非水溶性）</td><td>45℃以上 ※2</td><td>約220℃ ※3</td><td class="num">0.80〜0.86</td><td class="num">4.5</td><td>1.0〜6.0</td></tr>
+        <tr><td>重油（第3石油類・非水溶性）</td><td>区分定義は70℃以上200℃未満 ※4</td><td>約250〜380℃</td><td class="num">0.86〜1.0</td><td class="num">—</td><td>—</td></tr>
+        <tr><td>ギヤー油等（第4石油類）</td><td>200℃以上250℃未満</td><td>—</td><td class="num">0.9〜1.0</td><td class="num">—</td><td>—</td></tr>
+      </table></div>
+      <ul class="tight small">
+        <li>※1 アセトンの引火点は資料により −18℃（ICSC系）と −20℃（HSDB系）に割れるため、単一値では覚えない・問わない。「約−20℃前後」で押さえる。</li>
+        <li>※2 灯油「40℃以上」・軽油「45℃以上」は JIS 規格の下限値（JIS K 2203／K 2204）で、試験でもこの形で問われる。</li>
+        <li>※3 軽油の発火点は試験教材の暗記表で約220℃（灯油と同値）が多数派。250℃とする JIS 系物性整理もあるため、本パックの問題では 220 と 250 を同じ問題に並べない。</li>
+        <li>※4 重油は物質として引火点60℃台の製品もある（JIS K 2205 で A・B 重油の引火点下限は60℃以上）が、試験の正誤判定は品名区分の定義「第3石油類＝引火点70℃以上200℃未満」で行う。製品値と区分定義を混同しないこと。</li>
+      </ul>
+      <h3>表の読み方の規則性</h3>
+      <ul class="tight">
+        <li>蒸気比重は全物質で1より大きい（蒸気は空気より重く、低所にたまる）。蒸気比重＝分子量÷29 で計算できる。</li>
+        <li>液比重は二硫化炭素（1.26）を除き1未満（水に浮く）。</li>
+        <li>発火点が極端に低いのは二硫化炭素（約90℃）。特殊引火物の定義（発火点100℃以下）そのもの。</li>
+        <li>引火点と発火点の混同が本番の定番ひっかけ。「ガソリンの発火点は−40℃以下」は誤り（−40℃以下は引火点）。</li>
+      </ul>
+      <button class="btn" data-drill-topic="引火点">引火点のドリルへ</button>
+    </div>
+
+    <div class="memo-sec" id="memo-m3">
+      <h3>③ 共通性質 vs 例外カード</h3>
+      <h3>第4類の共通性質（まずこれを固める）</h3>
+      <ul class="tight">
+        <li>液比重は1未満のものが多く、水に溶けにくい（浮く）。</li>
+        <li>蒸気は空気より重く（蒸気比重＞1）、低所にたまりやすい。</li>
+        <li>電気を通しにくく、静電気がたまりやすい（対策は接地・流速制限・湿度管理。「絶縁する」は誤り）。</li>
+        <li>燃えているのは液体そのものではなく、液面から出た蒸気（蒸発燃焼）。</li>
+        <li>消火は窒息消火が基本。水による冷却は原則不可。</li>
+      </ul>
+      <h3>例外カード（ひっかけはここから作られる）</h3>
+      <div class="scrollx"><table>
+        <tr><th>例外</th><th>内容</th><th>対になる共通性質</th></tr>
+        <tr><td>二硫化炭素</td><td>液比重 <strong>1.26</strong> で水より重く、水に沈む。水で覆って貯蔵でき、火災時に注水消火が可能な例外として扱われる。発火点が約90℃と極端に低い</td><td>「液比重は1未満」「水は原則使えない」</td></tr>
+        <tr><td>アセトン</td><td><strong>水溶性</strong>の第1石油類（水に溶ける）。指定数量は水溶性側の400L</td><td>「水に溶けにくい」</td></tr>
+        <tr><td>アルコール類（メタノール・エタノール）</td><td><strong>水溶性</strong>。炎がほぼ無色で見えにくい（メタノール）。火災時は通常の泡では消せず <strong>耐アルコール泡</strong> が必要</td><td>「水に溶けにくい」「泡消火が使える」</td></tr>
+        <tr><td>酢酸</td><td><strong>水溶性</strong>の第2石油類。氷酢酸は融点が約17℃で冬期に凍結することがある</td><td>「水に溶けにくい」</td></tr>
+        <tr><td>水噴霧・霧状の強化液</td><td>水系でも「霧状」なら第4類に使用可（消火設備として適応あり）</td><td>「水による消火は不可」</td></tr>
+        <tr><td>棒状の水・棒状の強化液、消火栓、スプリンクラー</td><td>第4類には <strong>不適</strong>（油が浮いて火災が広がる）</td><td>「霧状は可」との対比で問われる</td></tr>
+      </table></div>
+      <button class="btn" data-drill-topic="例外">例外のドリルへ</button>
+    </div>
+
+    <div class="memo-sec" id="memo-m4">
+      <h3>④ 期限対応表（数字→出来事）</h3>
+      <div class="scrollx"><table>
+        <tr><th>数字</th><th>出来事</th></tr>
+        <tr><td><strong>10日前まで</strong></td><td>品名・数量・倍数（指定数量）の変更届出</td></tr>
+        <tr><td><strong>10日以内</strong></td><td>仮貯蔵・仮取扱い（消防長等の承認を受けて行える期間）／亡失した免状を発見したときの提出（再交付を受けた都道府県知事へ）</td></tr>
+        <tr><td><strong>遅滞なく</strong></td><td>保安監督者の選任・解任の届出／地位承継の届出／用途廃止の届出／免状の記載事項の書換え申請</td></tr>
+        <tr><td><strong>1年</strong></td><td>定期点検の頻度（対象施設は1年に1回以上）／保安講習の初回（取扱作業に従事した日から1年以内）／免状の返納命令を受けた後の交付制限（1年間）</td></tr>
+        <tr><td><strong>3年</strong></td><td>点検記録の保存期間（原則）／保安講習の周期（受講日以後の最初の4月1日から3年以内ごとに受講）</td></tr>
+        <tr><td><strong>8年</strong></td><td>定期保安検査の周期（屋外タンク貯蔵所・容量10,000kL以上、原則8年ごと）</td></tr>
+        <tr><td><strong>10年</strong></td><td>免状写真の書換え（10年ごと）／移動貯蔵タンクの漏れ点検記録の保存期間</td></tr>
+        <tr><td><strong>26年</strong></td><td>屋外貯蔵タンク内部点検の記録の保存期間</td></tr>
+      </table></div>
+      <div class="note"><strong>起算点のひっかけ注意：</strong>保安講習の「3年」は受講日から単純に3年ではなく、<strong>「受講日以後の最初の4月1日から3年以内」</strong>。計算は「期限 ＝ 最初の4月1日 ＋ 3年 − 1日」と機械的に処理する。例：2027年6月に受講 → 最初の4月1日は2028年4月1日 → 次回期限は <strong>2031年3月31日</strong>。（検算例：2026年6月受講 → 最初の4月1日は2027年4月1日 → 期限は2030年3月31日）</div>
+      <button class="btn" data-drill-topic="保安講習">保安講習のドリルへ</button>
+    </div>
+
+    <div class="memo-sec" id="memo-m5">
+      <h3>⑤ 引火点の境目 21・70・200・250℃ の整理</h3>
+      <p>品名区分は引火点で切り替わる（いずれも1気圧での値）。</p>
+      <div class="scrollx"><table>
+        <tr><th>引火点の範囲</th><th>品名</th></tr>
+        <tr><td>（定義で別枠）発火点100℃以下、または引火点−20℃以下かつ沸点40℃以下</td><td>特殊引火物</td></tr>
+        <tr><td>21℃未満</td><td>第1石油類</td></tr>
+        <tr><td>21℃以上70℃未満</td><td>第2石油類</td></tr>
+        <tr><td>70℃以上200℃未満</td><td>第3石油類</td></tr>
+        <tr><td>200℃以上250℃未満</td><td>第4石油類</td></tr>
+        <tr><td>（引火点の区分とは別に）植物油・動物油</td><td>動植物油類</td></tr>
+      </table></div>
+      <ul class="tight">
+        <li>境目の数字は <strong>21・70・200・250</strong> の4つだけ。境界値ちょうど（21℃ちょうど等）は「以上」の側に入る（21℃ちょうどは第2石油類）。</li>
+        <li>アルコール類は引火点ではなく定義（炭素数1〜3の飽和一価アルコール）で決まる別枠。</li>
+        <li>特殊引火物も引火点の階段とは別の定義枠（発火点100℃以下、または引火点−20℃以下かつ沸点40℃以下）。</li>
+        <li>指定数量はこの階段と連動する：引火点が低い側（危険な側）ほど指定数量が小さい（①の表と対応づけて覚える）。</li>
+      </ul>
+      <button class="btn" data-drill-topic="石油類の分類">分類のドリルへ</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 記録 ============ -->
+<section id="view-records" class="view">
+  <div class="card">
+    <h2>記録</h2>
+    <div id="records-summary"></div>
+  </div>
+  <div class="card">
+    <h2>論点別 正答率（弱い順）</h2>
+    <div id="records-topics"></div>
+  </div>
+  <div class="card">
+    <h2>未克服の誤答</h2>
+    <div id="records-wrong"></div>
+  </div>
+  <div class="card">
+    <h2>模試の履歴</h2>
+    <div id="records-mocks"></div>
+  </div>
+  <div class="card">
+    <button class="btn ghost" id="records-reset">学習記録をすべて消す</button>
+  </div>
+</section>
+
+</main>
+<nav class="tabbar">
+  <button data-go="home" class="on"><span class="ic">🏠</span>ホーム</button>
+  <button data-go="drill"><span class="ic">✏️</span>ドリル</button>
+  <button data-go="mock"><span class="ic">📝</span>模試</button>
+  <button data-go="calc"><span class="ic">🧮</span>計算</button>
+  <button data-go="memo"><span class="ic">📖</span>暗記</button>
+  <button data-go="records"><span class="ic">📊</span>記録</button>
+</nav>
+
+<script>
+"use strict";
+const QUESTIONS = [{"id":"M1-01","subject":"法令","topic_tags":["指定数量","ガソリン"],"question":"消防法上の危険物について、誤っているものは。","choices":["第4類は引火性液体の区分である","指定数量は物品ごとに異なる","第4類の蒸気は別の気体危険物として数える","品名と性状で危険物かを判断する","指定数量未満でも危険物である"],"answer":3,"explanation":"正解は「第4類の蒸気は別の気体危険物として数える」。 ガソリンは液体の危険物。その蒸気を別の消防法別表の気体危険物として数える制度ではない。 （復習：A01 p.79）"},{"id":"M1-02","subject":"法令","topic_tags":["倍数計算","指定数量","ガソリン"],"question":"同一場所にガソリン60Lと灯油700L。指定数量の倍数の合計は。","choices":["1.00","3.80","1.30","0.76","0.60"],"answer":1,"explanation":"正解は「1.00」。 60/200＋700/1000＝0.3＋0.7＝1.0。 （復習：A03 p.81・C03 p.48）"},{"id":"M1-03","subject":"法令","topic_tags":["指定数量","許可・届出","運搬・移送"],"question":"指定数量未満の危険物の貯蔵・取扱いについて正しいものは。","choices":["指定数量の1/5は全国一律の消防法上の届出基準である","全国で一切規制されない","運搬基準も適用されない","すべて総務大臣の許可が必要","市町村条例の基準が関係する"],"answer":5,"explanation":"正解は「市町村条例の基準が関係する」。 指定数量未満の貯蔵取扱い基準は市町村条例。運搬の技術基準は少量にも適用。 （復習：A04 p.82）"},{"id":"M1-04","subject":"法令","topic_tags":["施設区分","運搬・移送"],"question":"車両に固定されたタンクで危険物を貯蔵する施設の区分は。","choices":["一般取扱所","給油取扱所","移動タンク貯蔵所","屋外貯蔵所","移送取扱所"],"answer":3,"explanation":"正解は「移動タンク貯蔵所」。 車両固定タンクは移動タンク貯蔵所。配管による移送取扱所とは別。 （復習：A05 p.83・A18 p.96）"},{"id":"M1-05","subject":"法令","topic_tags":["許可・届出"],"question":"製造所を新設する標準的な手続の順序は。","choices":["許可申請→直ちに使用","完成検査→工事→使用","届出→使用→許可","工事→使用→届出","許可→工事→完成検査適合→使用"],"answer":5,"explanation":"正解は「許可→工事→完成検査適合→使用」。 事前許可と、工事後の完成検査適合が必要。申請だけでは使用できない。 （復習：A06 p.84）"},{"id":"M1-06","subject":"法令","topic_tags":["仮貯蔵・仮使用"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア 仮貯蔵の承認期間は10日以内。イ 仮貯蔵の承認先は所轄消防長又は消防署長。ウ 仮使用は新設施設全部を無検査で使う制度。","choices":["ア","イ・ウ","ア・イ","ア・イ・ウ","該当なし"],"answer":3,"explanation":"正解は「ア・イ」。 ア・イが正しい。ウは変更工事中の変更部分以外に関する承認制度。 （復習：A06 p.84・A07 p.85）"},{"id":"M1-07","subject":"法令","topic_tags":["倍数計算","指定数量","許可・届出"],"question":"施設の変更を伴わず、危険物の品名・数量・指定数量の倍数を変更する届出期限は。","choices":["変更日の10日前まで","変更後10日以内","変更後1年以内","変更の前日まで","期限はない"],"answer":1,"explanation":"正解は「変更日の10日前まで」。 消防法11条の4により変更日の10日前まで。 （復習：A07 p.85）"},{"id":"M1-08","subject":"法令","topic_tags":["保安距離"],"question":"製造所の標準保安距離で、他の住居（同一敷地内を除く）から必要な距離は。特例は適用しない。","choices":["3m以上","5m以上","20m以上","10m以上","30m以上"],"answer":4,"explanation":"正解は「10m以上」。 他の住居は10m以上。学校等30m、重要文化財等50mと区別。 （復習：A09 p.87）"},{"id":"M1-09","subject":"法令","topic_tags":["保安距離","保有空地"],"question":"製造所の保有空地について、誤っているものは。標準基準を用いる。","choices":["10倍ちょうどでは5m以上とする","10倍以下は3m以上とする","空地の機能を妨げる物を置かない","10倍を超えると5m以上とする","保安距離とは異なる基準である"],"answer":1,"explanation":"正解は「10倍ちょうどでは5m以上とする」。 10倍ちょうどは「10倍以下」の3m側。特例は別に判断する。 （復習：A10 p.88）"},{"id":"M1-10","subject":"法令","topic_tags":["倍数計算","指定数量","標識・掲示"],"question":"第4類を扱う製造所の表示について、誤っているものは。","choices":["火気厳禁は赤地に白字とする","内容掲示に指定数量の倍数を記す","内容掲示に最大数量を記す","火気厳禁は青地に白字とする","施設標識は白地に黒字とする"],"answer":4,"explanation":"正解は「火気厳禁は青地に白字とする」。 青地白字は禁水の表示。第4類の火気厳禁は赤地白字。 （復習：A11 p.89）"},{"id":"M1-11","subject":"法令","topic_tags":["保安監督者・免状","ガソリン"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア 甲種は全類の取扱いに立ち会える。イ 丙種はガソリンの取扱いに立ち会える。ウ 乙4は第4類の取扱いに立ち会える。","choices":["ア・ウ","イ","ウ","ア・イ・ウ","イ・ウ"],"answer":1,"explanation":"正解は「ア・ウ」。 ア・ウが正しい。丙種には無資格者の取扱作業への立会い資格がない。 （復習：A21 p.101）"},{"id":"M1-12","subject":"法令","topic_tags":["保安監督者・免状"],"question":"危険物保安監督者の選任要件として正しいものは。","choices":["全ての施設で免状不要","丙種と実務1年","甲種又は該当乙種と実務6か月以上","無資格で実務10年","乙4合格から6か月経過だけ"],"answer":3,"explanation":"正解は「甲種又は該当乙種と実務6か月以上」。 甲種又は扱う類の乙種＋危険物取扱いの実務経験6か月以上。 （復習：A24 p.104）"},{"id":"M1-13","subject":"法令","topic_tags":["保安監督者・免状","定期点検・予防規程","運搬・移送"],"question":"点検と記録について、誤っているものは。","choices":["取扱者以外に施設保安員も点検できる","移動タンク漏れ点検記録は10年保存","通常点検は原則年1回以上","通常点検と漏れ点検は同じ周期に限る","通常の点検記録は3年保存"],"answer":4,"explanation":"正解は「通常点検と漏れ点検は同じ周期に限る」。 通常点検と漏れ点検では実施時期・保存期間が異なる。 （復習：A25 p.105）"},{"id":"M1-14","subject":"法令","topic_tags":["定期点検・予防規程"],"question":"予防規程について、誤っているものは。","choices":["対象施設には作成義務がある","所有者等と従業者が遵守する","変更するときも認可を受ける","従業者への適用は任意である","市町村長等の認可を受ける"],"answer":4,"explanation":"正解は「従業者への適用は任意である」。 従業者も予防規程を守る義務がある。 （復習：A26 p.106）"},{"id":"M1-15","subject":"法令","topic_tags":["施設区分","保安監督者・免状","運搬・移送"],"question":"移動タンク貯蔵所で第4類危険物を移送するとき、正しいものは。","choices":["運転者は必ず甲種でなければならない","当該危険物を扱える取扱者が乗車し免状を携帯する","乙4取得前でも経験があれば単独でよい","取扱者の乗車は不要","免状は事務所に置く"],"answer":2,"explanation":"正解は「当該危険物を扱える取扱者が乗車し免状を携帯する」。 乗車する適格な取扱者と免状携帯が必要。運転者自身である必要はない。 （復習：A30 p.110）"},{"id":"M1-16","subject":"物理化学","topic_tags":["状態変化・熱"],"question":"次のうち、吸熱する状態変化はどれか。","choices":["水の蒸発","気体から固体への昇華","水の凝固","水蒸気の凝縮","銅の凝固"],"answer":1,"explanation":"正解は「水の蒸発」。 蒸発と融解は吸熱。凝縮・凝固・気体から固体への変化は放熱。 （復習：B01 p.7）"},{"id":"M1-17","subject":"物理化学","topic_tags":["状態変化・熱","密度・比重計算","引火点・発火点"],"question":"同じ熱量を同じ質量の2物質へ与えた。温度上昇が小さい方の性質は。状態変化はない。","choices":["比熱が小さい","比熱が大きい","必ず発火点が低い","必ず密度が小さい","必ず熱伝導率が大きい"],"answer":2,"explanation":"正解は「比熱が大きい」。 ΔT＝Q/(mc)。Qとmが同じなら、比熱cが大きいほど温度上昇が小さい。 （復習：B02 p.8・B03 p.9）"},{"id":"M1-18","subject":"物理化学","topic_tags":["状態変化・熱"],"question":"熱の伝わり方について、誤っているものは。","choices":["湯の循環で熱が移るのは対流の例","対流では物質の移動が熱を運ぶ","伝導では必ず物質全体が移動する","放射による熱は真空中でも伝わる","金属の棒を伝わる熱は伝導の例"],"answer":3,"explanation":"正解は「伝導では必ず物質全体が移動する」。 伝導は物質全体の移動によらず隣へエネルギーを伝える。 （復習：B04 p.10）"},{"id":"M1-19","subject":"物理化学","topic_tags":["密度・比重計算"],"question":"密度0.8kg/Lの液体15Lの質量は。","choices":["120kg","1.2kg","0.053kg","18.75kg","12kg"],"answer":5,"explanation":"正解は「12kg」。 m＝ρV＝0.8×15＝12kg。 （復習：B05 p.11・B30 p.41）"},{"id":"M1-20","subject":"物理化学","topic_tags":["密度・比重計算"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア 蒸気比重の基準は空気である。イ 液比重の基準は水である。ウ 水に浮く液体の蒸気は必ず空気より軽い。","choices":["イ・ウ","イ","ア・ウ","ア・イ","ウ"],"answer":4,"explanation":"正解は「ア・イ」。 液体と蒸気の比重は別。液比重1未満でも蒸気比重1超は多い。 （復習：B06 p.12）"},{"id":"M1-21","subject":"物理化学","topic_tags":["化学反応・計算"],"question":"純物質と混合物の区別で、混合物はどれか。","choices":["塩化水素HCl","塩酸","酸素O2","二酸化炭素CO2","純水H2O"],"answer":2,"explanation":"正解は「塩酸」。 塩酸は塩化水素の水溶液。純粋な塩化水素HClと溶液名を混同しない。 （復習：B12 p.20）"},{"id":"M1-22","subject":"物理化学","topic_tags":["燃焼の三要素","引火点・発火点"],"question":"引火点・発火点について、誤っているものは。","choices":["引火点の測定値は試験法で変わり得る","引火点が低ければ発火点も必ず低い","発火点は点火源なしの発火温度","沸点以下でも引火する液体がある","引火点の判定には点火源を用いる"],"answer":2,"explanation":"正解は「引火点が低ければ発火点も必ず低い」。 引火点と発火点の高低には単純な比例関係はない。 （復習：B21 p.32）"},{"id":"M1-23","subject":"物理化学","topic_tags":["密度・比重計算","燃焼範囲"],"question":"可燃性蒸気が燃焼範囲の上限より濃い場所について正しいものは。","choices":["空気の混入で燃焼範囲内になるおそれ","蒸気比重が1未満になる","火災危険は完全になくなる","空気が混ざるほど必ず安全","酸素が多すぎる状態"],"answer":1,"explanation":"正解は「空気の混入で燃焼範囲内になるおそれ」。 濃すぎる状態でも空気によって薄まる過程で燃焼範囲を通る。 （復習：B22 p.33）"},{"id":"M1-24","subject":"物理化学","topic_tags":["運搬・移送"],"question":"静電気の発生・蓄積を抑える対策として適切なものは。","choices":["絶縁容器へ高速注入する","適切な接地と移送流速の管理","液体を勢いよく飛散させる","金属容器を必ず地面から絶縁する","湿度さえ上げれば他の対策不要"],"answer":2,"explanation":"正解は「適切な接地と移送流速の管理」。 電荷を逃がし、流動・飛散による帯電を抑える。 （復習：B26 p.37）"},{"id":"M1-25","subject":"物理化学","topic_tags":["化学反応・計算","消火原理","消火適否"],"question":"消火原理と例の対応で、誤っているものは。","choices":["窒息―泡で空気との接触を抑える","除去―燃料供給を断つ","冷却―水で熱を奪う","抑制―燃焼の連鎖反応を妨げる","除去―燃料を残して温度だけを下げる"],"answer":5,"explanation":"正解は「除去―燃料を残して温度だけを下げる」。 燃料を残して温度を下げる主作用は冷却。 （復習：B19 p.30・B27 p.38）"},{"id":"M1-26","subject":"性質消火","topic_tags":["特殊引火物","個別物質の性質"],"question":"第4類の性質について、誤っているものは。","choices":["水より重い液体も存在する","水と混ざるものも存在する","水に溶けにくいものが多い","全ての液体が水より軽い","多くの蒸気は空気より重い"],"answer":4,"explanation":"正解は「全ての液体が水より軽い」。 二硫化炭素・グリセリン等は水より重い。 （復習：C01 p.46・C23 p.76）"},{"id":"M1-27","subject":"性質消火","topic_tags":["指定数量","特殊引火物"],"question":"特殊引火物の指定数量は。","choices":["400L","200L","1,000L","50L","6,000L"],"answer":4,"explanation":"正解は「50L」。 特殊引火物は50L。 （復習：C03 p.48・C04 p.49）"},{"id":"M1-28","subject":"性質消火","topic_tags":["化学反応・計算","消火適否","特殊引火物"],"question":"二硫化炭素の保存に水封が用いられる理由として適切なものは。","choices":["水と完全に混ざり無害化する","水により必ず固体になる","水より軽く水面を覆う","水と反応して不燃ガスになる","水より重く溶けにくいため上の水で空気接触等を抑える"],"answer":5,"explanation":"正解は「水より重く溶けにくいため上の水で空気接触等を抑える」。 水より重く難水溶性なので水の下に置ける。 （復習：C06 p.51）"},{"id":"M1-29","subject":"性質消火","topic_tags":["特殊引火物"],"question":"ジエチルエーテルについて、誤っているものは。","choices":["蒸気は空気より重い","過酸化物を除くため古い試料を濃縮する","特殊引火物に分類される","空気・光で過酸化物を生じ得る","水より軽く揮発しやすい"],"answer":2,"explanation":"正解は「過酸化物を除くため古い試料を濃縮する」。 過酸化物の濃縮は危険。安易な濃縮・蒸留を避ける。 （復習：C05 p.50）"},{"id":"M1-30","subject":"性質消火","topic_tags":["消火適否","ガソリン"],"question":"ガソリン火災への対応で、不適切なものは。","choices":["離れた低所の蒸気に注意する","漏えいの拡大を防ぐ","安全な位置から通報する","適合する消火剤を選ぶ","油面に棒状の水を強く当てる"],"answer":5,"explanation":"正解は「油面に棒状の水を強く当てる」。 油を飛散・流出させるおそれがある。 （復習：C08 p.53・C20 p.67）"},{"id":"M1-31","subject":"性質消火","topic_tags":["指定数量","消火適否","特殊引火物"],"question":"ベンゼンとトルエンの法定分類の共通点は。","choices":["第2石油類・水溶性","特殊引火物","第1石油類・非水溶性","アルコール類","第3石油類・非水溶性"],"answer":3,"explanation":"正解は「第1石油類・非水溶性」。 ともに第1石油類・非水溶性、指定数量200L。 （復習：C09 p.54）"},{"id":"M1-32","subject":"性質消火","topic_tags":["指定数量","消火適否","特殊引火物"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア MEKは水に一部溶けるが非水溶性区分。イ 酢酸エチルの指定数量は400L。ウ アセトンは水溶性第1石油類。","choices":["ア・ウ","イ・ウ","該当なし","ア・イ・ウ","イ"],"answer":1,"explanation":"正解は「ア・ウ」。 酢酸エチルは非水溶性第1石油類200L。科学の溶解と法定水溶性を区別。 （復習：C10 p.55）"},{"id":"M1-33","subject":"性質消火","topic_tags":["特殊引火物","石油類の分類","個別物質の性質"],"question":"消防法のアルコール類に該当する代表例は。","choices":["酢酸","エチレングリコール","エタノール","グリセリン","アセトン"],"answer":3,"explanation":"正解は「エタノール」。 エタノールは炭素数2の飽和一価アルコール。 （復習：C11 p.56）"},{"id":"M1-34","subject":"性質消火","topic_tags":["指定数量","消火適否","灯油・軽油"],"question":"灯油と軽油の指定数量はいずれも。","choices":["10,000L","2,000L","200L","400L","1,000L"],"answer":5,"explanation":"正解は「1,000L」。 ともに第2石油類・非水溶性、1,000L。 （復習：C12 p.57）"},{"id":"M1-35","subject":"性質消火","topic_tags":["化学反応・計算","引火点・発火点","自然発火"],"question":"あまに油が染みた布を積み重ねると自然発火のおそれが増す主な理由は。","choices":["必ず水素が発生するため","酸化による熱が逃げにくくなるため","油が無機物になるため","空気中の窒素と激しく反応するため","引火点が0℃になるため"],"answer":2,"explanation":"正解は「酸化による熱が逃げにくくなるため」。 布で表面積が増え、堆積により放熱が妨げられる。 （復習：C19 p.66・B25 p.36）"},{"id":"M2-01","subject":"法令","topic_tags":["化学反応・計算"],"question":"類別の性質の説明で、誤っているものは。","choices":["第6類は可燃性液体","第2類は可燃性固体","第1類は酸化性固体","第5類は自己反応性物質","第4類は引火性液体"],"answer":1,"explanation":"正解は「第6類は可燃性液体」。 第6類は酸化性液体。 （復習：A02 p.80）"},{"id":"M2-02","subject":"法令","topic_tags":["倍数計算","特殊引火物","個別物質の性質"],"question":"アセトン200Lとエタノール100Lを同一場所で貯蔵する。倍数合計は。","choices":["1.25","1.50","1.00","0.50","0.75"],"answer":5,"explanation":"正解は「0.75」。 200/400＋100/400＝0.75。 （復習：A03 p.81・C03 p.48・C10 p.55・C11 p.56）"},{"id":"M2-03","subject":"法令","topic_tags":["施設区分","運搬・移送","化学反応・計算"],"question":"給油取扱所に当たる行為はどれか。","choices":["液体を化学反応で製造","固定給油設備から自動車等の燃料タンクへ直接給油","容器入り塗料のまま販売","危険物を倉庫で保管","配管で別事業所へ移送"],"answer":2,"explanation":"正解は「固定給油設備から自動車等の燃料タンクへ直接給油」。 燃料タンクへ直接給油する取扱所。 （復習：A05 p.83・A19 p.97）"},{"id":"M2-04","subject":"法令","topic_tags":["仮貯蔵・仮使用","許可・届出"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア 完成検査前検査を受ければ完成検査は常に不要。イ 設備変更には原則変更許可が必要。ウ 変更工事中の変更部分以外は承認で仮使用できる。","choices":["イ・ウ","ア・ウ","ア","ア・イ","ア・イ・ウ"],"answer":1,"explanation":"正解は「イ・ウ」。 前検査は工事の特定工程を対象とし、完成検査と別制度。 （復習：A06 p.84）"},{"id":"M2-05","subject":"法令","topic_tags":["許可・届出","保安監督者・免状"],"question":"施設の譲渡・廃止について、誤っているものは。","choices":["廃止届と免状返納は別の手続である","承継した者は遅滞なく届出をする","譲渡のたびに必ず新設許可を取り直す","譲渡では許可上の地位を承継する","用途廃止も遅滞なく届出をする"],"answer":3,"explanation":"正解は「譲渡のたびに必ず新設許可を取り直す」。 地位の承継と届出の制度がある。 （復習：A07 p.85）"},{"id":"M2-06","subject":"法令","topic_tags":["許可・届出","施設区分","運搬・移送"],"question":"移送取扱所が二つ以上の都道府県にまたがる場合の許可権者は。","choices":["所有者の居住地知事","国土交通大臣","各消防署長の共同","出発地警察署長","総務大臣"],"answer":5,"explanation":"正解は「総務大臣」。 2以上の都道府県は総務大臣。 （復習：A08 p.86）"},{"id":"M2-07","subject":"法令","topic_tags":["法令全般"],"question":"使用電圧22,000Vの特別高圧架空電線から製造所への標準水平距離は。特例なし。","choices":["1m以上","10m以上","20m以上","3m以上","5m以上"],"answer":4,"explanation":"正解は「3m以上」。 7,000V超35,000V以下は水平3m以上。 （復習：A09 p.87）"},{"id":"M2-08","subject":"法令","topic_tags":["施設区分"],"question":"標準の屋内貯蔵所の基準について、誤っているものは。特例は適用しない。","choices":["軒高は6mちょうどでもよい","専用の独立した建築物とする","床面積は1,000m²以下とする","液体の床は浸透を防止する","軒高は6m未満とする"],"answer":1,"explanation":"正解は「軒高は6mちょうどでもよい」。 「6m未満」は6mを含まない。 （復習：A13 p.91）"},{"id":"M2-09","subject":"法令","topic_tags":["施設区分"],"question":"簡易タンク貯蔵所について、誤っているものは。","choices":["1施設のタンクは3基以内","屋内専用室には条件を満たしても置けない","同一品質のタンクを2基以上置かない","容易に移動しないよう固定する","1基の容量は600L以下"],"answer":2,"explanation":"正解は「屋内専用室には条件を満たしても置けない」。 法定条件を満たす専用室内への設置は可能。 （復習：A17 p.95）"},{"id":"M2-10","subject":"法令","topic_tags":["法令全般"],"question":"移動貯蔵タンクの容量と完全間仕切の標準基準は。","choices":["20,000L以下・2,000Lごと","40,000L以下・5,000Lごと","30,000L以下・10,000Lごと","30,000L以下・4,000L以下ごと","6,000L以下・仕切不要"],"answer":4,"explanation":"正解は「30,000L以下・4,000L以下ごと」。 30,000L上限、4,000L以下ごとに完全間仕切。 （復習：A18 p.96）"},{"id":"M2-11","subject":"法令","topic_tags":["保安監督者・免状"],"question":"免状に記載する写真について正しいものは。","choices":["毎年必ず更新","住所変更のたび必ず撮影","5年以内","有効期限は一生","過去10年以内"],"answer":5,"explanation":"正解は「過去10年以内」。 写真は過去10年以内。免状自体の有効期間10年ではない。 （復習：A22 p.102）"},{"id":"M2-12","subject":"法令","topic_tags":["保安監督者・免状"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア 講習と免状の写真書換えは別制度。イ 取扱作業に従事する取扱者が講習対象。ウ 免状を保有するだけの者全員が講習対象。","choices":["ア・イ","該当なし","ア","イ・ウ","イ"],"answer":1,"explanation":"正解は「ア・イ」。 イ・アが正しい。免状保有だけで一律の講習義務にはならない。 （復習：A22 p.102・A23 p.103）"},{"id":"M2-13","subject":"法令","topic_tags":["消火設備","消火適否"],"question":"第4種の消火設備はどれか。","choices":["乾燥砂","泡消火設備","大型消火器","スプリンクラー","屋内消火栓"],"answer":3,"explanation":"正解は「大型消火器」。 大型消火器は第4種。 （復習：A31 p.111）"},{"id":"M2-14","subject":"法令","topic_tags":["指定数量","標識・掲示","保安監督者・免状"],"question":"危険物の容器運搬について正しいものは。","choices":["指定数量未満でも運搬基準が適用される","指定数量以上でも消火設備は不要","第4類は容器表示不要","必ず甲種が運転する","指定数量未満なら容器基準なし"],"answer":1,"explanation":"正解は「指定数量未満でも運搬基準が適用される」。 消防法16条の運搬基準は指定数量未満にも適用。 （復習：A29 p.109）"},{"id":"M2-15","subject":"法令","topic_tags":["運搬・移送","消火設備"],"question":"警報設備について、誤っているものは。","choices":["移動タンクはこの規定の対象外","施設条件で必要な設備が異なる","10倍以上なら全施設に必ず自火報を設ける","原則10倍以上が対象","消防へ報知できる電話も設備の一つ"],"answer":3,"explanation":"正解は「10倍以上なら全施設に必ず自火報を設ける」。 自火報の対象は施設・危険物・建物等の条件で定まる。 （復習：A32 p.112）"},{"id":"M2-16","subject":"物理化学","topic_tags":["状態変化・熱","気体の法則"],"question":"氷を一定圧力で加熱し融解している間の純物質の温度について正しいものは。","choices":["必ず100℃となる","融解に熱が使われ温度は一定となる","熱を全く受け取らない","加熱量に比例して無限に上がる","必ず下がる"],"answer":2,"explanation":"正解は「融解に熱が使われ温度は一定となる」。 相変化の潜熱に使われる間は一定温度。 （復習：B01 p.7・B02 p.8）"},{"id":"M2-17","subject":"物理化学","topic_tags":["状態変化・熱"],"question":"比熱2.0J/(g・K)、質量300gの物体を10K温める熱量は。","choices":["600J","15J","6,000J","60J","60,000J"],"answer":3,"explanation":"正解は「6,000J」。 Q＝300×2.0×10＝6,000J。 （復習：B03 p.9・B30 p.41）"},{"id":"M2-18","subject":"物理化学","topic_tags":["状態変化・熱"],"question":"蒸発・沸騰について、誤っているものは。","choices":["温度上昇で蒸気圧は大きくなる","沸点以下でも蒸発する","沸騰は液体内部からも気化する","外圧が下がると沸点は下がる","沸点以下では可燃性蒸気は生じない"],"answer":5,"explanation":"正解は「沸点以下では可燃性蒸気は生じない」。 液面からの蒸発は沸点以下でも起こる。 （復習：B07 p.13）"},{"id":"M2-19","subject":"物理化学","topic_tags":["気体の法則"],"question":"一定量の理想気体を圧力一定で300Kから450Kに温めた。初め20Lなら体積は。","choices":["20L","40L","13.3L","60L","30L"],"answer":5,"explanation":"正解は「30L」。 V2＝20×450/300＝30L。 （復習：B08 p.14）"},{"id":"M2-20","subject":"物理化学","topic_tags":["状態変化・熱","個別物質の性質"],"question":"次のうち化学変化は。","choices":["氷の融解","鉄がさびる","エタノールの凝縮","鉄の熱膨張","水の蒸発"],"answer":2,"explanation":"正解は「鉄がさびる」。 鉄が別の物質へ酸化されるのは化学変化。 （復習：B10 p.16）"},{"id":"M2-21","subject":"物理化学","topic_tags":["化学反応・計算"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア CuO＋H2→Cu＋H2OではCuOが還元される。イ 同じ反応ではH2が酸化される。ウ 酸化剤自身は必ず酸化される。","choices":["ア","ア・ウ","イ","ア・イ","該当なし"],"answer":4,"explanation":"正解は「ア・イ」。 酸化剤は相手を酸化し自身は還元される。 （復習：B14 p.22）"},{"id":"M2-22","subject":"物理化学","topic_tags":["酸・塩基","個別物質の性質"],"question":"酸と塩基について、誤っているものは。","choices":["強弱と濃淡は別の性質","酢酸は有機酸の一例である","中和では一般に熱を発生する","中和後は条件によらず必ずpH7","25℃でpH3の水溶液は酸性"],"answer":4,"explanation":"正解は「中和後は条件によらず必ずpH7」。 弱酸・弱塩基等が関わると当量の中和後もpH7とは限らない。 （復習：B15 p.23）"},{"id":"M2-23","subject":"物理化学","topic_tags":["化学反応・計算","燃焼形態"],"question":"木材が加熱され、生じた可燃性気体が燃える燃焼は。","choices":["自己燃焼","分解燃焼","核反応","金属燃焼","表面燃焼"],"answer":2,"explanation":"正解は「分解燃焼」。 木材などは加熱分解による気体が燃える。 （復習：B23 p.34）"},{"id":"M2-24","subject":"物理化学","topic_tags":["物理・化学基礎"],"question":"可燃性蒸気が生じている場所で最も不適切な対応は。","choices":["火花を発するおそれのある普通の電気スイッチを操作する","消防等へ通報する","火源を避ける","安全に可能な漏えい防止を図る","人を安全な場所へ離す"],"answer":1,"explanation":"正解は「火花を発するおそれのある普通の電気スイッチを操作する」。 普通の電気接点が着火源になる場合がある。 （復習：B26 p.37・B29 p.40）"},{"id":"M2-25","subject":"物理化学","topic_tags":["消火原理","消火適否"],"question":"二酸化炭素消火剤について、誤っているものは。","choices":["消火後の再燃に注意する","油・電気火災で利用される","冷却作用が大きいので再燃しない","主に窒息作用を利用する","密閉場所では酸欠に注意する"],"answer":3,"explanation":"正解は「冷却作用が大きいので再燃しない」。 十分な冷却を期待できず再燃のおそれがある。 （復習：B28 p.39）"},{"id":"M2-26","subject":"性質消火","topic_tags":["引火点・発火点","特殊引火物"],"question":"特殊引火物の条件で正しいものは。すべて1気圧とする。","choices":["沸点40℃以下だけ","引火点100℃以下だけ","発火点100℃以下、又は引火点−20℃以下かつ沸点40℃以下","引火点21℃未満なら全て","発火点−20℃以下かつ引火点40℃以下だけ"],"answer":3,"explanation":"正解は「発火点100℃以下、又は引火点−20℃以下かつ沸点40℃以下」。 法定定義のORとANDを正しく区別する。 （復習：C04 p.49）"},{"id":"M2-27","subject":"性質消火","topic_tags":["指定数量","化学反応・計算","特殊引火物"],"question":"アセトアルデヒドと酸化プロピレンについて、誤っているものは。","choices":["ともに特殊引火物に分類される","ともに重合等の反応に注意する","ともに指定数量は50Lである","ともに二硫化炭素と同様の水中保存が一般基準である","ともに揮発性が高い"],"answer":4,"explanation":"正解は「ともに二硫化炭素と同様の水中保存が一般基準である」。 物質別基準を読む。CS の水中保存を他物質へ一律適用しない。2 （復習：C07 p.52）"},{"id":"M2-28","subject":"性質消火","topic_tags":["消火適否","特殊引火物","石油類の分類"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア MEKは法令上非水溶性の第1石油類。イ 水に少量溶ければ法令上すべて水溶性。ウ アセトンは水溶性の第1石油類。","choices":["ア・イ・ウ","ア・イ","該当なし","イ・ウ","ア・ウ"],"answer":5,"explanation":"正解は「ア・ウ」。 法定水溶性は規定条件による判定。有限の溶解とは別。 （復習：C10 p.55・B09 p.15）"},{"id":"M2-29","subject":"性質消火","topic_tags":["石油類の分類","個別物質の性質"],"question":"メタノールの説明として適切なものは。","choices":["蒸気は空気より軽い","水に全く溶けない","飲用してもエタノールと同じ","アルコール類で有毒、水と混ざる","第3石油類で無毒"],"answer":4,"explanation":"正解は「アルコール類で有毒、水と混ざる」。 メタノールは法定アルコール類で有毒。 （復習：C11 p.56）"},{"id":"M2-30","subject":"性質消火","topic_tags":["消火適否","特殊引火物","石油類の分類"],"question":"キシレンとスチレンの法定分類の共通点は。","choices":["第2石油類非水溶性","第1石油類水溶性","第3石油類非水溶性","第4石油類","特殊引火物"],"answer":1,"explanation":"正解は「第2石油類非水溶性」。 ともに第2石油類・非水溶性、1,000L。スチレンは重合注意。 （復習：C13 p.58）"},{"id":"M2-31","subject":"性質消火","topic_tags":["消火適否","石油類の分類","個別物質の性質"],"question":"氷酢酸について、誤っているものは。","choices":["水と均一に混ざる","水より重い","濃度で引火性等が変わる","酸なので消防法上必ず第6類である","純物質の融点は約17℃"],"answer":4,"explanation":"正解は「酸なので消防法上必ず第6類である」。 酢酸は第2石油類水溶性。酸と酸化性液体の法定分類を混同しない。 （復習：C14 p.61）"},{"id":"M2-32","subject":"性質消火","topic_tags":["指定数量","消火適否","石油類の分類"],"question":"エチレングリコールとグリセリンの指定数量はいずれも。","choices":["10,000L","4,000L","400L","6,000L","50L"],"answer":2,"explanation":"正解は「4,000L」。 第3石油類水溶性なので4,000L。法定アルコール類ではない。 （復習：C16 p.63）"},{"id":"M2-33","subject":"性質消火","topic_tags":["消火適否","特殊引火物","石油類の分類"],"question":"アニリン・ニトロベンゼンの共通性質として適切なものは。","choices":["法定アルコール類","水より軽く無害","水と任意割合で混ざる","特殊引火物","水より重い第3石油類・非水溶性で有毒"],"answer":5,"explanation":"正解は「水より重い第3石油類・非水溶性で有毒」。 水より重い第4類の例として覚える。 （復習：C17 p.64）"},{"id":"M2-34","subject":"性質消火","topic_tags":["引火点・発火点","石油類の分類"],"question":"その他の物品の第4石油類の引火点範囲は。1気圧・20℃で液体、除外条件には当たらない。","choices":["21℃以上70℃未満","70℃以上200℃以下","200℃以上250℃未満","100℃以下","250℃以上"],"answer":3,"explanation":"正解は「200℃以上250℃未満」。 法定の上限250℃は含まない。 （復習：C18 p.65・C02 p.47）"},{"id":"M2-35","subject":"性質消火","topic_tags":["状態変化・熱","消火適否"],"question":"水溶性液体の消火について、不適切なものは。","choices":["液面への乱暴な放射を避ける","どの泡でも同じ性能とみなす","泡の対象液体への適合を確認する","適合する耐アルコール泡を選ぶ","普通泡が壊れ得ると考える"],"answer":2,"explanation":"正解は「どの泡でも同じ性能とみなす」。 薬剤と対象液体の適合性が必要。 （復習：C20 p.67）"},{"id":"M3-01","subject":"法令","topic_tags":["法令全般"],"question":"第1類と第6類について、誤っているものは。","choices":["他の物の燃焼を助け得る","第1類は固体の区分である","両類とも自ら燃える性質だけで分類される","第6類は液体の区分である","いずれも酸化性の区分である"],"answer":3,"explanation":"正解は「両類とも自ら燃える性質だけで分類される」。 主な分類性質は酸化性。可燃性の有無だけで分けない。 （復習：A02 p.80）"},{"id":"M3-02","subject":"法令","topic_tags":["倍数計算","消火適否","特殊引火物"],"question":"二硫化炭素25Lと非水溶性第3石油類1,000L。同一場所の倍数は。","choices":["1.50","0.25","20.50","2.00","1.00"],"answer":5,"explanation":"正解は「1.00」。 25/50＋1000/2000＝1。 （復習：A03 p.81・C03 p.48）"},{"id":"M3-03","subject":"法令","topic_tags":["許可・届出"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア 施設変更のない品名等変更は10日前まで届出。イ 設備変更は原則として変更許可を要する。ウ 用途廃止は10年後までに届出すればよい。","choices":["ア・イ・ウ","ア","イ・ウ","該当なし","ア・イ"],"answer":5,"explanation":"正解は「ア・イ」。 用途廃止は遅滞なく届出。 （復習：A06 p.84・A07 p.85）"},{"id":"M3-04","subject":"法令","topic_tags":["保安距離"],"question":"製造所の保安距離の標準基準で、指定された重要文化財の建造物からの距離は。特例なし。","choices":["50m以上","30m以上","5m以上","20m以上","10m以上"],"answer":1,"explanation":"正解は「50m以上」。 重要文化財等の指定建造物は50m。 （復習：A09 p.87）"},{"id":"M3-05","subject":"法令","topic_tags":["倍数計算","保有空地","施設区分"],"question":"倍数15の耐火構造の標準屋内貯蔵所に必要な保有空地は。特例なし。","choices":["3m","5m","2m","0.5m","1m"],"answer":3,"explanation":"正解は「2m」。 10倍超20倍以下、耐火構造は2m。その他の構造は3m。 （復習：A35 p.115）"},{"id":"M3-06","subject":"法令","topic_tags":["施設区分","引火点・発火点","灯油・軽油"],"question":"屋外貯蔵所の標準対象として、誤っているものは。","choices":["ジエチルエーテル","灯油","アルコール類","第1石油類のうち引火点0℃以上","軽油"],"answer":1,"explanation":"正解は「ジエチルエーテル」。 特殊引火物は標準対象ではない。 （復習：A14 p.92）"},{"id":"M3-07","subject":"法令","topic_tags":["施設区分","ガソリン"],"question":"屋内タンク貯蔵所でガソリンを標準基準により貯蔵する。容量の上限は。","choices":["800L","20,000L","40,000L","8,000L","200L"],"answer":4,"explanation":"正解は「8,000L」。 40倍＝200×40＝8,000L。20,000L上限より小さい8,000L。 （復習：A16 p.94・C03 p.48）"},{"id":"M3-08","subject":"法令","topic_tags":["保有空地"],"question":"簡易タンクを標準基準で屋外に設置する際の周囲の空地は。","choices":["0.3m以上","5m以上","1m以上","0.1m以上","0.5m以上"],"answer":3,"explanation":"正解は「1m以上」。 簡易タンクの屋外空地1m。屋内壁間は0.5m。 （復習：A17 p.95）"},{"id":"M3-09","subject":"法令","topic_tags":["保有空地","施設区分","ガソリン"],"question":"標準の自動車用給油取扱所について、誤っているものは。","choices":["燃料タンクへ直接給油する","給油空地は間口10m以上","セルフでは利用者がガソリン携行缶へ自ら給油できる","給油空地は奥行6m以上","給油中は原則エンジン停止"],"answer":3,"explanation":"正解は「セルフでは利用者がガソリン携行缶へ自ら給油できる」。 セルフの利用者によるガソリン携行缶への給油は不可。 （復習：A19 p.97・C08 p.53）"},{"id":"M3-10","subject":"法令","topic_tags":["指定数量","施設区分","運搬・移送"],"question":"指定数量20倍を容器入りのまま販売する施設の区分は。","choices":["第1種販売取扱所","給油取扱所","移送取扱所","屋外貯蔵所","第2種販売取扱所"],"answer":5,"explanation":"正解は「第2種販売取扱所」。 第1種15倍以下、第2種15倍超40倍以下。 （復習：A20 p.98）"},{"id":"M3-11","subject":"法令","topic_tags":["保安監督者・免状"],"question":"免状を再交付された後、失った旧免状を発見した。適切な手続は。","choices":["永久に2枚を保管","翌年までに警察へ提出","再交付した知事へ10日以内に提出","旧免状を他人へ貸す","手続なしで交互に使用"],"answer":3,"explanation":"正解は「再交付した知事へ10日以内に提出」。 旧免状は再交付知事へ10日以内に提出。 （復習：A22 p.102）"},{"id":"M3-12","subject":"法令","topic_tags":["施設区分","運搬・移送"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア 屋外貯蔵所は30倍以下なら監督者選任対象外。イ 除外施設では無資格者の単独取扱いが常に可能。ウ 移動タンク貯蔵所は監督者選任対象外。","choices":["ア","ア・イ・ウ","ア・ウ","ア・イ","イ・ウ"],"answer":3,"explanation":"正解は「ア・ウ」。 選任除外と取扱資格・立会いのルールは別。 （復習：A36 p.116・A21 p.101）"},{"id":"M3-13","subject":"法令","topic_tags":["施設区分","定期点検・予防規程","運搬・移送"],"question":"予防規程と対象施設について、誤っているものは。","choices":["給油取扱所は原則対象で除外もある","地下タンク単独に一律作成義務はない","制定・変更には認可を受ける","所定の規模以上の施設でも制定は任意である","移動タンク単独に一律作成義務はない"],"answer":4,"explanation":"正解は「所定の規模以上の施設でも制定は任意である」。 法定対象では作成・認可・遵守が必要。 （復習：A26 p.106・A37 p.117）"},{"id":"M3-14","subject":"法令","topic_tags":["消火設備"],"question":"乾燥砂は消火設備の何種に分類されるか。","choices":["第5種","第3種","第2種","第4種","第1種"],"answer":1,"explanation":"正解は「第5種」。 第5種には乾燥砂、小型消火器等。 （復習：A31 p.111）"},{"id":"M3-15","subject":"法令","topic_tags":["指定数量","標識・掲示","保安監督者・免状"],"question":"指定数量以上の容器運搬について、誤っているものは。","choices":["適応する消火設備を備える","運転者自身が必ず甲種免状を持つ","転落・転倒を防止する","収納口を上向きに積載する","車両の前後に危標識を掲げる"],"answer":2,"explanation":"正解は「運転者自身が必ず甲種免状を持つ」。 容器運搬だけに取扱者乗車・甲種運転の一律義務はない。 （復習：A29 p.109）"},{"id":"M3-16","subject":"物理化学","topic_tags":["状態変化・熱","気体の法則"],"question":"温度上昇に関する説明で、誤っているものは。","choices":["液体の体積は一般に増す","液体の蒸気圧は一般に増す","同じ質量で状態変化がないとき、比熱が大きいほど同じ熱量で温度上昇は小さい","純物質の融解中も温度は必ず上がり続ける","一定容積の気体は一般に圧力が増す"],"answer":4,"explanation":"正解は「純物質の融解中も温度は必ず上がり続ける」。 一定圧力の相変化中は潜熱として吸収され温度が一定になる。 （復習：B01 p.7・B02 p.8・B07 p.13・B08 p.14）"},{"id":"M3-17","subject":"物理化学","topic_tags":["物理・化学基礎"],"question":"食塩30gを水170gへ溶かした。質量百分率濃度は。","choices":["30%","15%","20%","5.7%","17.6%"],"answer":2,"explanation":"正解は「15%」。 30/(30＋170)×100＝15%。 （復習：B09 p.15・B30 p.41）"},{"id":"M3-18","subject":"物理化学","topic_tags":["化学反応・計算"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア H2Oは水素と酸素の混合物である。イ 元素は原子の種類を表す。ウ H2Oの2は水素原子の数を表す。","choices":["ア・ウ","ア","イ・ウ","ア・イ","該当なし"],"answer":3,"explanation":"正解は「イ・ウ」。 H Oは化合物。原子が結合したものを混合物としない。2 （復習：B11 p.19・B12 p.20）"},{"id":"M3-19","subject":"物理化学","topic_tags":["密度・比重計算","化学反応・計算"],"question":"2H2＋O2→2H2O。水素4gが完全に反応するのに必要な酸素の質量は。H＝1、O＝16とする。","choices":["32g","4g","8g","36g","16g"],"answer":1,"explanation":"正解は「32g」。 2molのH2は4g、1molのO2は32g。生成水は36g。 （復習：B13 p.21）"},{"id":"M3-20","subject":"物理化学","topic_tags":["特殊引火物","個別物質の性質"],"question":"ケトンの官能基を持つ代表物質はどれか。","choices":["アセトン","酢酸","ジエチルエーテル","エタノール","メタン"],"answer":1,"explanation":"正解は「アセトン」。 アセトンは分子内にケトン基を持つ。 （復習：B17 p.25・B31 p.27）"},{"id":"M3-21","subject":"物理化学","topic_tags":["化学反応・計算"],"question":"C・H2・C2H6各1molの燃焼で394・286・1560kJを放出する。同じ条件で2C＋3H2→C2H6の反応が放出する熱は。","choices":["1560kJ","394kJ","858kJ","1646kJ","86kJ"],"answer":5,"explanation":"正解は「86kJ」。 同じ燃焼生成物へ至る経路をそろえる。2×394＋3×286−1560＝86kJ。 （復習：B18 p.26）"},{"id":"M3-22","subject":"物理化学","topic_tags":["状態変化・熱","燃焼形態"],"question":"液体の蒸発燃焼について、誤っているものは。","choices":["液体が沸騰するまでは引火しない","蒸気と空気が混ざって燃える","炎からの熱が蒸発を促すことがある","液面から可燃性蒸気が出る","蒸気が離れた場所で着火することがある"],"answer":1,"explanation":"正解は「液体が沸騰するまでは引火しない」。 沸点以下でも可燃性蒸気が生じ引火し得る。 （復習：B20 p.31・B07 p.13）"},{"id":"M3-23","subject":"物理化学","topic_tags":["物理・化学基礎"],"question":"不完全燃焼で生じる一酸化炭素について正しいものは。","choices":["強い色で識別できる","無色・無臭で有毒","完全燃焼の唯一の生成物","無毒","必ず強い臭いがある"],"answer":2,"explanation":"正解は「無色・無臭で有毒」。 COは無色無臭の有毒気体。感覚だけで判断しない。 （復習：B24 p.35）"},{"id":"M3-24","subject":"物理化学","topic_tags":["状態変化・熱","化学反応・計算","自然発火"],"question":"自然発火について、誤っているものは。","choices":["温度上昇が反応を速めることがある","発熱と放熱の収支が関係する","酸化以外の発熱原因もある","堆積で放熱が妨げられることがある","可燃物があれば常温で必ず直ちに起こる"],"answer":5,"explanation":"正解は「可燃物があれば常温で必ず直ちに起こる」。 物質・発熱・蓄熱・時間等の条件がそろって進む。 （復習：B25 p.36・B33 p.43）"},{"id":"M3-25","subject":"物理化学","topic_tags":["状態変化・熱","消火原理"],"question":"水で燃焼物の温度を下げる主な消火作用は。","choices":["抑制","冷却","燃料供給","除去","電離"],"answer":2,"explanation":"正解は「冷却」。 水の比熱と蒸発潜熱を利用して熱を奪う。 （復習：B27 p.38・B28 p.39）"},{"id":"M3-26","subject":"性質消火","topic_tags":["指定数量","消火適否","石油類の分類"],"question":"第1石油類非水溶性と水溶性の指定数量の組合せは。","choices":["2,000L・4,000L","50L・100L","1,000L・2,000L","200L・400L","400L・800L"],"answer":4,"explanation":"正解は「200L・400L」。 第1石油類は200/400L。 （復習：C03 p.48）"},{"id":"M3-27","subject":"性質消火","topic_tags":["特殊引火物","石油類の分類"],"question":"二硫化炭素について正しいものは。","choices":["毒性がない","発火温度が非常に低く高温面に注意","水より軽い","第3石油類である","水に自由に混ざる"],"answer":2,"explanation":"正解は「発火温度が非常に低く高温面に注意」。 発火温度約90℃という低さが特徴。水より重く有毒。 （復習：C06 p.51）"},{"id":"M3-28","subject":"性質消火","topic_tags":["消火適否","ガソリン","特殊引火物"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア ガソリンは単一化合物で沸点が一つ。イ ガソリンは非水溶性第1石油類。ウ ジエチルエーテルは特殊引火物。","choices":["ア","イ・ウ","ア・イ","イ","該当なし"],"answer":2,"explanation":"正解は「イ・ウ」。 ガソリンは混合物なので物性は幅を持つ。 （復習：C05 p.50・C08 p.53）"},{"id":"M3-29","subject":"性質消火","topic_tags":["消火適否","石油類の分類","個別物質の性質"],"question":"酢酸エチルの説明として正しいものは。","choices":["水に混ざるので必ず400L","第6類である","アルコール類である","第1石油類非水溶性で、水に一部溶ける","第4石油類である"],"answer":4,"explanation":"正解は「第1石油類非水溶性で、水に一部溶ける」。 法定の非水溶性は、全く溶けないという意味ではない。 （復習：C10 p.55）"},{"id":"M3-30","subject":"性質消火","topic_tags":["消火適否","石油類の分類","個別物質の性質"],"question":"法定アルコール類について、誤っているものは。","choices":["飽和一価という条件がある","グリセリンもこの品名で400Lとなる","変性アルコールも含まれる","炭素数1〜3が定義条件にある","規則指定の除外条件がある"],"answer":2,"explanation":"正解は「グリセリンもこの品名で400Lとなる」。 グリセリンは三価で、第3石油類水溶性4,000L。 （復習：C11 p.56・C16 p.63）"},{"id":"M3-31","subject":"性質消火","topic_tags":["密度・比重計算","引火点・発火点","燃焼形態"],"question":"灯油や軽油を噴霧すると、火災危険が増すことがある主な理由は。","choices":["液体が無機物になる","液比重が必ず1超になる","引火点の法定区分が自動変更される","酸素が消失する","細かな液滴となり空気との接触が増える"],"answer":5,"explanation":"正解は「細かな液滴となり空気との接触が増える」。 霧状化で表面積と空気接触が増え、燃焼しやすくなる。 （復習：C12 p.57）"},{"id":"M3-32","subject":"性質消火","topic_tags":["密度・比重計算","引火点・発火点","燃焼形態"],"question":"重油の取扱いについて、誤っているものは。","choices":["製品で密度や引火点に幅がある","法令の指定品名とSDSの値を区別する","加熱時は漏えいにも注意する","高い引火点なら加熱しても火災危険はない","高温の油に水が入ると飛散等のおそれ"],"answer":4,"explanation":"正解は「高い引火点なら加熱しても火災危険はない」。 高引火点でも加熱や噴霧で危険が増す。 （復習：C15 p.62・C22 p.69）"},{"id":"M3-33","subject":"性質消火","topic_tags":["消火適否","石油類の分類"],"question":"エチレングリコールが法定アルコール類400Lとならない主な理由は。","choices":["多価アルコールで法定の一価という条件に合わないため","水に全く溶けないため","炭素を含まないため","気体であるため","無機塩だから"],"answer":1,"explanation":"正解は「多価アルコールで法定の一価という条件に合わないため」。 エチレングリコールは二価、第3石油類水溶性。 （復習：C16 p.63）"},{"id":"M3-34","subject":"性質消火","topic_tags":["指定数量","石油類の分類"],"question":"動植物油類の指定数量は。","choices":["400L","6,000L","2,000L","4,000L","10,000L"],"answer":5,"explanation":"正解は「10,000L」。 動植物油類は10,000L。 （復習：C19 p.66・C03 p.48）"},{"id":"M3-35","subject":"性質消火","topic_tags":["燃焼形態","消火原理","消火適否"],"question":"第4類への水の使用について、誤っているものは。","choices":["適切な周囲の冷却に使う場合がある","CS2の水封保存は消火操作とは別","物質に適合する噴霧水を使う場合がある","全ての場面で水の使用が禁止される","油面への棒状注水は拡大のおそれ"],"answer":4,"explanation":"正解は「全ての場面で水の使用が禁止される」。 水の適否は物質・使い方・条件で判断する。 （復習：C20 p.67）"},{"id":"M4-01","subject":"法令","topic_tags":["密度・比重計算","消火適否"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア 法定水溶性の判定温度は20℃。イ 判定では同容量の純水と混合する。ウ 水より重い液体は自動的に水溶性となる。","choices":["ア・ウ","ア・イ","イ","ウ","ア"],"answer":2,"explanation":"正解は「ア・イ」。 密度と溶解性は別。1気圧・20℃・同容量純水で均一外観維持を確認する。 （復習：A39 p.119・B09 p.15）"},{"id":"M4-02","subject":"法令","topic_tags":["引火点・発火点","石油類の分類"],"question":"第2石油類の塗料類等が規定の除外となる条件の組合せは。","choices":["引火点40℃以下だけ","可燃性液体40%以下、引火点40℃以上、燃焼点60℃以上","水を含めば全て","燃焼点21℃未満だけ","可燃性液体40%以下だけ"],"answer":2,"explanation":"正解は「可燃性液体40%以下、引火点40℃以上、燃焼点60℃以上」。 三条件のAND。法定除外を一条件だけで判断しない。 （復習：A39 p.119）"},{"id":"M4-03","subject":"法令","topic_tags":["指定数量","ガソリン","灯油・軽油"],"question":"ガソリン120Lを貯蔵中。同一場所へ灯油を加え、合計ちょうど1倍とする灯油量は。","choices":["200L","300L","600L","400L","800L"],"answer":4,"explanation":"正解は「400L」。 ガソリンは0.6倍。残り0.4倍×灯油指定数量1000L＝400L。 （復習：A03 p.81）"},{"id":"M4-04","subject":"法令","topic_tags":["許可・届出"],"question":"消防本部・消防署を置かない市町村の通常の危険物施設の設置許可権者は。","choices":["事業者","総務大臣のみ","都道府県知事","建築士","所轄警察署長"],"answer":3,"explanation":"正解は「都道府県知事」。 通常施設ではこの区域は都道府県知事。 （復習：A08 p.86）"},{"id":"M4-05","subject":"法令","topic_tags":["法令全般"],"question":"液体を扱う製造所の床について、不適切なものは。","choices":["危険物を一般排水へ流して処理する","漏えいに備えて清掃管理する","危険物の浸透を防止する","適当な傾斜を付ける","漏液を貯留設備へ導く"],"answer":1,"explanation":"正解は「危険物を一般排水へ流して処理する」。 一般排水への流出は防止する。 （復習：A12 p.90）"},{"id":"M4-06","subject":"法令","topic_tags":["法令全般"],"question":"標準的な防油堤の扱いについて、誤っているものは。","choices":["所定の液体危険物の流出を防ぐ","原則最大タンク容量の110%以上","排水用水抜口は通常閉じる","高さは0.5m以上とする","雨水排出のため水抜口を常時開放する"],"answer":5,"explanation":"正解は「雨水排出のため水抜口を常時開放する」。 通常は閉鎖して流出防止機能を保つ。 （復習：A15 p.93）"},{"id":"M4-07","subject":"法令","topic_tags":["法令全般"],"question":"標準タンク室方式の地下タンク頂部と地盤面の関係は。","choices":["地盤面下0.6m以上","深さの基準なし","地盤面の上0.6m","地下10m以上に限定","地盤面と同じ"],"answer":1,"explanation":"正解は「地盤面下0.6m以上」。 標準基準では頂部を地盤面下0.6m以上にする。 （復習：A17 p.95）"},{"id":"M4-08","subject":"法令","topic_tags":["保安監督者・免状"],"question":"危険物の取扱作業に初めて従事した取扱者。開始日前2年以内の免状交付・受講の特例には当たらない。講習期限は。","choices":["10年以内","永続的に不要","開始前日だけ","開始した日から1年以内","開始後3年以内"],"answer":4,"explanation":"正解は「開始した日から1年以内」。 原則は従事開始から1年以内。 （復習：A23 p.103）"},{"id":"M4-09","subject":"法令","topic_tags":["保安監督者・免状","定期点検・予防規程"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア 施設保安員は点検等を行う。イ 保安監督者にも法定の免状要件はない。ウ 施設保安員に法定の免状要件はない。","choices":["ウ","ア・ウ","イ・ウ","イ","ア"],"answer":2,"explanation":"正解は「ア・ウ」。 監督者には甲種・該当乙種と実務6か月以上の要件がある。 （復習：A27 p.107・A24 p.104）"},{"id":"M4-10","subject":"法令","topic_tags":["定期点検・予防規程","運搬・移送"],"question":"定期点検と予防規程の対象について、誤っているものは。","choices":["両制度の対象は全施設で完全に一致する","移動タンク単独は原則点検対象","給油には予防規程の除外条件もある","地下タンク単独は一律に予防規程対象ではない","地下タンク単独は原則点検対象"],"answer":1,"explanation":"正解は「両制度の対象は全施設で完全に一致する」。 制度ごとに対象条件が異なる。 （復習：A25 p.105・A37 p.117）"},{"id":"M4-11","subject":"法令","topic_tags":["定期点検・予防規程"],"question":"移動貯蔵タンクの漏れの点検記録の法定保存期間は。","choices":["5年","1年","10年","永久","3年"],"answer":3,"explanation":"正解は「10年」。 漏れ点検は記録10年。通常の定期点検記録3年と区別。 （復習：A25 p.105）"},{"id":"M4-12","subject":"法令","topic_tags":["運搬・移送"],"question":"異類危険物の運搬混載が規定の組合せとして認められるものは。少量例外は考えない。","choices":["第5類と第6類","第2類と第6類","第1類と第4類","第1類と第6類","第3類と第6類"],"answer":4,"explanation":"正解は「第1類と第6類」。 規則別表第四の組合せ。混載可でも混合してよい意味ではない。 （復習：A38 p.118）"},{"id":"M4-13","subject":"法令","topic_tags":["保安監督者・免状","運搬・移送","石油類の分類"],"question":"移動タンクによる長時間移送について、誤っているものは。","choices":["2名以上の運転要員の規定に品名除外がある","除外でも適格な取扱者の乗車義務は別にある","1運転要員の1日9時間超等が基準にある","動植物油類にも品名除外は一切ない","連続4時間超等が基準にある"],"answer":4,"explanation":"正解は「動植物油類にも品名除外は一切ない」。 動植物油類等に除外がある。 （復習：A30 p.110）"},{"id":"M4-14","subject":"法令","topic_tags":["保安監督者・免状"],"question":"法令違反により取扱者へ免状返納を命じ得る行政庁は。","choices":["所轄警察署長のみ","免状を交付した都道府県知事","勤務先の店長","運転免許センター","任意の消防団長"],"answer":2,"explanation":"正解は「免状を交付した都道府県知事」。 施設への命令と免状への命令を区別する。 （復習：A33 p.113）"},{"id":"M4-15","subject":"法令","topic_tags":["保有空地","状態変化・熱","消火原理"],"question":"2026年の保有空地特例について、誤っているものは。","choices":["双方向の放射熱安全要件を確認する","消防活動の空地も条件にある","耐火塀だけで全ての空地が自動免除される","冷却設備等が条件にある","防火上有効な措置が条件にある"],"answer":3,"explanation":"正解は「耐火塀だけで全ての空地が自動免除される」。 複数の法定条件を満たして初めて特例を適用する。 （復習：A34 p.114）"},{"id":"M4-16","subject":"物理化学","topic_tags":["状態変化・熱"],"question":"温度27℃を計算用の絶対温度に近似すると。","choices":["246K","327K","27K","273K","300K"],"answer":5,"explanation":"正解は「300K」。 27＋273＝300K。 （復習：B02 p.8）"},{"id":"M4-17","subject":"物理化学","topic_tags":["気体の法則"],"question":"温度一定で一定量の理想気体の圧力を2倍にした。体積は。","choices":["1/2倍","4倍","2倍","変わらない","1/4倍"],"answer":1,"explanation":"正解は「1/2倍」。 PV一定より体積は半分。 （復習：B08 p.14）"},{"id":"M4-18","subject":"物理化学","topic_tags":["化学反応・計算"],"question":"単体・化合物・混合物について、誤っているものは。","choices":["酸素とオゾンは同素体","塩酸は塩化水素の水溶液","空気は混合物","純水は水素と酸素の混合物","二酸化炭素は化合物"],"answer":4,"explanation":"正解は「純水は水素と酸素の混合物」。 純水H Oは化合物。2 （復習：B12 p.20）"},{"id":"M4-19","subject":"物理化学","topic_tags":["物理・化学基礎"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア 金属内の電荷の移動には電子が関わる。イ 電子は負の電荷を持つ。ウ 液体の流動帯電にはイオンの移動等も関わる。","choices":["ア・イ・ウ","ウ","ア・イ","該当なし","ア・ウ"],"answer":1,"explanation":"正解は「ア・イ・ウ」。 金属の自由電子と、液体の界面でのイオンの偏り等を一律に同じ機構としない。 （復習：B11 p.19・B16 p.24・B26 p.37）"},{"id":"M4-20","subject":"物理化学","topic_tags":["個別物質の性質"],"question":"エタノールに含まれる特徴的な官能基は。","choices":["カルボキシ基","ケトン基","エステル結合","ヒドロキシ基","ニトロ基"],"answer":4,"explanation":"正解は「ヒドロキシ基」。 エタノールC2H5OHはOH基を一つ持つ。 （復習：B17 p.25・B31 p.27）"},{"id":"M4-21","subject":"物理化学","topic_tags":["状態変化・熱","化学反応・計算"],"question":"反応熱について、誤っているものは。","choices":["逆反応では反応熱の符号が逆","同じ状態間なら総反応熱は経路によらない","発熱の反応エンタルピーは負で表す","反応式を2倍すれば反応熱も2倍","同じ状態間でも遠回りの経路なら必ず総熱量が増える"],"answer":5,"explanation":"正解は「同じ状態間でも遠回りの経路なら必ず総熱量が増える」。 ヘスの法則により経路によらない。 （復習：B18 p.26）"},{"id":"M4-22","subject":"物理化学","topic_tags":["密度・比重計算","燃焼の三要素","燃焼範囲"],"question":"可燃物・酸素供給源・点火源の三つがそろっても、蒸気が極端に薄い場合に燃焼が広がりにくい理由は。","choices":["水が必ず発生する","燃焼範囲の下限より燃料が少ない","酸素が必ず存在しない","発火点が必ず0℃","液比重が1になる"],"answer":2,"explanation":"正解は「燃焼範囲の下限より燃料が少ない」。 燃焼条件は可燃物の存在だけでなく濃度等にも左右される。 （復習：B19 p.30・B22 p.33）"},{"id":"M4-23","subject":"物理化学","topic_tags":["状態変化・熱","燃焼形態"],"question":"木炭が赤熱して燃える主な燃焼形態は。","choices":["表面燃焼","分解燃焼のみ","蒸発燃焼","核融合","自己燃焼のみ"],"answer":1,"explanation":"正解は「表面燃焼」。 木炭は主に固体表面で酸化する。 （復習：B23 p.34）"},{"id":"M4-24","subject":"物理化学","topic_tags":["自然発火"],"question":"油の染みた布の堆積による自然発火の予防として適切な考え方は。","choices":["直射日光下で放置","乾性油は酸化しないので放置","発熱と蓄熱を防ぐ保管・処理を行う","火を近づけて乾燥","密に積めば必ず安全"],"answer":3,"explanation":"正解は「発熱と蓄熱を防ぐ保管・処理を行う」。 空気接触や堆積・断熱等の条件を管理し、適切に処理する。 （復習：B25 p.36・C19 p.66）"},{"id":"M4-25","subject":"物理化学","topic_tags":["燃焼の三要素","燃焼形態"],"question":"粉じん爆発について、誤っているものは。","choices":["空気との混合が関係する","粉体なら不燃物も全て同じように燃焼爆発する","可燃性細粉の分散が条件となる","塊で燃えにくい物質でも粉体で危険になり得る","点火源の管理が必要"],"answer":2,"explanation":"正解は「粉体なら不燃物も全て同じように燃焼爆発する」。 可燃性など物質の性質と分散・着火条件が必要。 （復習：B29 p.40）"},{"id":"M4-26","subject":"性質消火","topic_tags":["気体の法則","引火点・発火点"],"question":"物性値を比較するとき、不適切なものは。","choices":["純度や濃度を確認する","温度・圧力条件を確認する","引火点の試験法を確認する","法定境界値と代表値を区別する","混合物の範囲を一つの厳密値に固定する"],"answer":5,"explanation":"正解は「混合物の範囲を一つの厳密値に固定する」。 混合物の製品差や範囲を無視しない。 （復習：C22 p.69）"},{"id":"M4-27","subject":"性質消火","topic_tags":["指定数量","密度・比重計算","引火点・発火点"],"question":"同じ温度の液体を比較し、一般に揮発しやすい傾向を示すのは。","choices":["蒸気圧が高い液体","指定数量だけが大きい液体","発火点だけが高い液体","水比重だけが大きい液体","蒸気圧が低い液体"],"answer":1,"explanation":"正解は「蒸気圧が高い液体」。 同温での蒸気圧が高いと蒸気を生じやすい。 （復習：C05 p.50・B07 p.13）"},{"id":"M4-28","subject":"性質消火","topic_tags":["消火適否","石油類の分類","個別物質の性質"],"question":"ベンゼンについて正しいものは。","choices":["法定アルコール類","第3石油類","第1石油類非水溶性で有害性に注意","水溶性第1石油類","有害性がない"],"answer":3,"explanation":"正解は「第1石油類非水溶性で有害性に注意」。 ベンゼンは200L、発がん性等に注意。 （復習：C09 p.54）"},{"id":"M4-29","subject":"性質消火","topic_tags":["性質・消火"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア 60%未満の所定水溶液等に除外がある。イ 水を含む可燃性混合物は全て除外となる。ウ アルコール除外の濃度は質量%で読む。","choices":["ア・イ","ウ","ア・ウ","ア・イ・ウ","イ・ウ"],"answer":3,"explanation":"正解は「ア・ウ」。 水があるだけでは除外されない。規則の対象と条件を満たす必要がある。 （復習：C11 p.56・A39 p.119）"},{"id":"M4-30","subject":"性質消火","topic_tags":["性質・消火"],"question":"スチレンの取扱いについて、不適切なものは。","choices":["製品の安定剤条件を守る","着火源を遠ざける","重合による発熱を考慮する","保存中の重合可能性を無視する","適切な温度で保存する"],"answer":4,"explanation":"正解は「保存中の重合可能性を無視する」。 スチレンには重合発熱の危険がある。 （復習：C13 p.58）"},{"id":"M4-31","subject":"性質消火","topic_tags":["個別物質の性質"],"question":"氷酢酸と食酢の比較として適切なものは。","choices":["両方必ず第6類","食酢が非危険物なら純酢酸も必ず同じ","濃度が違っても危険性は完全に同じ","酢酸は有機物なので酸ではない","濃度により引火性・腐食性等が変わる"],"answer":5,"explanation":"正解は「濃度により引火性・腐食性等が変わる」。 濃度条件をそろえて物性と分類を判断する。 （復習：C14 p.61）"},{"id":"M4-32","subject":"性質消火","topic_tags":["消火適否","石油類の分類","個別物質の性質"],"question":"ニトロベンゼンの分類として正しいものは。","choices":["アルコール類","第2類","第5類","第4石油類","第3石油類非水溶性"],"answer":5,"explanation":"正解は「第3石油類非水溶性」。 名称のニトロだけで第5類とは決めない。 （復習：C17 p.64）"},{"id":"M4-33","subject":"性質消火","topic_tags":["指定数量","消火適否","特殊引火物"],"question":"指定数量6,000Lの品名はどれか。","choices":["第3石油類水溶性","第4石油類","動植物油類","特殊引火物","アルコール類"],"answer":2,"explanation":"正解は「第4石油類」。 第4石油類が6,000L。 （復習：C18 p.65）"},{"id":"M4-34","subject":"性質消火","topic_tags":["指定数量","自然発火"],"question":"乾性油の指標として用いられるヨウ素価は、一般に何を反映するか。","choices":["指定数量","水への溶解度だけ","液体の沸点そのもの","必ず毒性の強さ","不飽和度"],"answer":5,"explanation":"正解は「不飽和度」。 ヨウ素価は不飽和結合の程度の指標。乾性油は130以上。 （復習：C19 p.66）"},{"id":"M4-35","subject":"性質消火","topic_tags":["ガソリン"],"question":"空のガソリン容器について、誤っているものは。","choices":["火源を遠ざける","残留蒸気があり得る","液が見えなければ火を近づけてもよい","安易に加熱しない","漏れや容器状態を確認する"],"answer":3,"explanation":"正解は「液が見えなければ火を近づけてもよい」。 空に見えても蒸気で引火する。 （復習：C21 p.68）"},{"id":"M5-01","subject":"法令","topic_tags":["ガソリン"],"question":"危険物の類別と例について、誤っているものは。","choices":["第2類には硫黄がある","第3類には金属ナトリウムがある","第6類にはガソリンがある","第1類には無機過酸化物がある","第5類には有機過酸化物がある"],"answer":3,"explanation":"正解は「第6類にはガソリンがある」。 ガソリンは第4類。 （復習：A02 p.80）"},{"id":"M5-02","subject":"法令","topic_tags":["倍数計算","消火適否","石油類の分類"],"question":"非水溶性第2石油類500L、水溶性第2石油類500L、第4石油類1,500Lの倍数合計は。","choices":["2.00","1.25","0.75","1.50","1.00"],"answer":5,"explanation":"正解は「1.00」。 500/1000＋500/2000＋1500/6000＝0.5＋0.25＋0.25＝1。 （復習：A03 p.81・C03 p.48）"},{"id":"M5-03","subject":"法令","topic_tags":["許可・届出","保安監督者・免状"],"question":"許可施設の用途を廃止したときの手続は。","choices":["国の認可を待つ","1年以内に申告","手続は不要","遅滞なく市町村長等へ届出","10日前までに全員免状返納"],"answer":4,"explanation":"正解は「遅滞なく市町村長等へ届出」。 用途廃止は遅滞なく届出。 （復習：A07 p.85）"},{"id":"M5-04","subject":"法令","topic_tags":["倍数計算","保有空地","施設区分"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア 全ての施設の空地幅は同じ。イ 製造所12倍の標準空地は5m以上。ウ 屋外貯蔵所12倍の標準空地は6m以上。","choices":["該当なし","イ・ウ","ウ","ア","イ"],"answer":2,"explanation":"正解は「イ・ウ」。 施設種別と倍数で基準が異なる。特例は適用しない。 （復習：A10 p.88・A35 p.115）"},{"id":"M5-05","subject":"法令","topic_tags":["標識・掲示","保安監督者・免状"],"question":"危険物施設の掲示板に表示する保安監督者に関して正しいものは。選任対象施設とする。","choices":["免状写真だけ","家族の氏名","必ず自宅住所","氏名又は職名","必ず生年月日"],"answer":4,"explanation":"正解は「氏名又は職名」。 規則18条は氏名又は職名。 （復習：A11 p.89）"},{"id":"M5-06","subject":"法令","topic_tags":["指定数量","石油類の分類"],"question":"屋内タンクの標準容量基準について、誤っているものは。","choices":["同一専用室の複数タンクは合計で判定する","多くの第4類には20,000L上限もある","指定数量40倍以下の基準がある","第4石油類は40倍の基準も適用されない","第4石油類はその20,000L上限の対象外"],"answer":4,"explanation":"正解は「第4石油類は40倍の基準も適用されない」。 20,000L上限からの除外であって40倍以下の基準は残る。 （復習：A16 p.94）"},{"id":"M5-07","subject":"法令","topic_tags":["施設区分","保安監督者・免状","運搬・移送"],"question":"保安監督者の選任除外条件で、誤っているものは。","choices":["屋外貯蔵所で30倍以下","屋内タンクで引火点40℃以上の第4類のみ","屋内貯蔵所で引火点45℃の第4類のみ40倍","簡易タンクで引火点40℃以上の第4類のみ","移動タンク貯蔵所"],"answer":3,"explanation":"正解は「屋内貯蔵所で引火点45℃の第4類のみ40倍」。 屋内貯蔵所は30倍以下という条件も必要。 （復習：A36 p.116）"},{"id":"M5-08","subject":"法令","topic_tags":["法令全般"],"question":"継続従事者が2026年6月に保安講習を受けた。次回の原則期限は。","choices":["2027年6月末","2028年3月末","2029年6月末","2030年3月31日","2036年6月末"],"answer":4,"explanation":"正解は「2030年3月31日」。 受講後最初の4月1日＝2027/4/1から3年以内。 （復習：A23 p.103）"},{"id":"M5-09","subject":"法令","topic_tags":["定期点検・予防規程"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア 予防規程の変更には認可を受ける。イ 地下タンク単独は必ず予防規程の対象。ウ 地下タンク単独は原則定期点検の対象。","choices":["ア・ウ","ア","該当なし","イ","ウ"],"answer":1,"explanation":"正解は「ア・ウ」。 ウ・アが正しい。地下タンク単独に一律の予防規程義務はない。 （復習：A25 p.105・A26 p.106・A37 p.117）"},{"id":"M5-10","subject":"法令","topic_tags":["施設区分","保安監督者・免状"],"question":"危険物保安統括管理者について正しいものは。","choices":["数量・施設種類に関係なく全事業所対象","必ず乙4と実務6か月が唯一の要件","全ての貯蔵所で必要","保安監督者と同一制度","指定の施設・数量条件の下で事業の実施を統括管理する者を定める"],"answer":5,"explanation":"正解は「指定の施設・数量条件の下で事業の実施を統括管理する者を定める」。 指定施設・数量等の条件で適用する別制度。 （復習：A27 p.107）"},{"id":"M5-11","subject":"法令","topic_tags":["施設区分","定期点検・予防規程","運搬・移送"],"question":"保安検査について、誤っているものは。","choices":["一定規模の特定屋外タンク等が対象","全てのタンクに一律8年ごとに行う","条件により周期や受検期間が異なる","特定移送取扱所にも定期検査がある","行政庁による検査である"],"answer":2,"explanation":"正解は「全てのタンクに一律8年ごとに行う」。 対象も周期も条件付き。通常の定期点検とも別制度。 （復習：A40 p.120）"},{"id":"M5-12","subject":"法令","topic_tags":["消火設備","消火適否"],"question":"第3種の消火設備の例は。","choices":["泡消火設備","屋外消火栓","乾燥砂","小型消火器","大型消火器"],"answer":1,"explanation":"正解は「泡消火設備」。 泡消火設備は第3種。 （復習：A31 p.111）"},{"id":"M5-13","subject":"法令","topic_tags":["状態変化・熱"],"question":"危険物漏えい事故が発生したときの対応として適切なものは。","choices":["安全確認せず火で蒸発させる","臭いが消えたら必ず安全と判断","全量を排水へ流す","隠して翌月報告","安全を確保し可能な応急措置と消防等への通報を行う"],"answer":5,"explanation":"正解は「安全を確保し可能な応急措置と消防等への通報を行う」。 応急措置・通報で災害拡大を防ぐ。 （復習：A32 p.112・C21 p.68）"},{"id":"M5-14","subject":"法令","topic_tags":["許可・届出","保安監督者・免状"],"question":"行政措置について、誤っているものは。","choices":["免状返納命令と施設使用停止は別","資料提出や立入検査の権限がある","事故が起こるまで基準違反に措置できない","施設の修理等を命じる制度がある","法定条件で許可取消等があり得る"],"answer":3,"explanation":"正解は「事故が起こるまで基準違反に措置できない」。 事故発生前でも基準違反への是正措置がある。 （復習：A33 p.113）"},{"id":"M5-15","subject":"法令","topic_tags":["法令全般"],"question":"2026年の改正について正しい読み方は。","choices":["公布日と施行日、適用条件を個別に確認する","公布日と施行日は必ず同じ","2026年4月3日公布の改正はすべて翌年施行","航空機特例を一般自動車へ自由に適用できる","特例ができると標準基準は全て消滅"],"answer":1,"explanation":"正解は「公布日と施行日、適用条件を個別に確認する」。 4月3日公布→4月4日施行など、日付と対象・条件を確認する。 （復習：A34 p.114）"},{"id":"M5-16","subject":"物理化学","topic_tags":["状態変化・熱","化学反応・計算"],"question":"湯を加熱すると、温まった部分が上へ動いて全体へ熱が伝わる。この伝熱は。","choices":["化学反応","対流","真空伝導","放射だけ","核反応"],"answer":2,"explanation":"正解は「対流」。 液体自体の流れが熱を運ぶ対流。 （復習：B04 p.10）"},{"id":"M5-17","subject":"物理化学","topic_tags":["気体の法則","密度・比重計算"],"question":"分子量58の理想気体の蒸気比重を空気の平均分子量29で概算すると。","choices":["1.0","58","2.0","29","0.5"],"answer":3,"explanation":"正解は「2.0」。 58/29＝2。同温同圧で比較。 （復習：B06 p.12）"},{"id":"M5-18","subject":"物理化学","topic_tags":["状態変化・熱","個別物質の性質"],"question":"変化の分類で、誤っているものは。","choices":["鉄のさびは化学変化","エタノールの燃焼は化学変化","氷の融解は物理変化","水の蒸発は物理変化","水蒸気の凝縮は化学変化"],"answer":5,"explanation":"正解は「水蒸気の凝縮は化学変化」。 凝縮は水という物質のまま気体から液体へ変わる物理変化。 （復習：B10 p.16）"},{"id":"M5-19","subject":"物理化学","topic_tags":["気体の法則","化学反応・計算"],"question":"同じ温度・圧力で水素2Lが酸素と完全反応する。必要な酸素の体積は。","choices":["4L","1L","8L","0.5L","2L"],"answer":2,"explanation":"正解は「1L」。 2H2＋O2なので気体体積比2:1。 （復習：B13 p.21）"},{"id":"M5-20","subject":"物理化学","topic_tags":["酸・塩基"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア 中和は一般に発熱する。イ 中和後は常にpH7になる。ウ 酸の強弱と濃淡は別の意味である。","choices":["ア・ウ","ウ","ア・イ・ウ","イ・ウ","該当なし"],"answer":1,"explanation":"正解は「ア・ウ」。 イは弱酸・弱塩基等が関わる場合に成立しない。 （復習：B15 p.23）"},{"id":"M5-21","subject":"物理化学","topic_tags":["燃焼の三要素","引火点・発火点"],"question":"引火点の低い液体の評価として、誤っているものは。","choices":["沸点も同時に低いと断定できる","発火点は別に確認する","測定法や濃度条件を確認する","低温で蒸気への注意が必要","低い液温でも点火源により引火し得る"],"answer":1,"explanation":"正解は「沸点も同時に低いと断定できる」。 引火点だけで他の物性を一義的に決められない。 （復習：B21 p.32）"},{"id":"M5-22","subject":"物理化学","topic_tags":["状態変化・熱","消火原理","消火適否"],"question":"泡で油面を覆う主な効果として適切なものは。","choices":["油を必ず水に溶解","油に酸素を供給","酸素との接触と蒸発を抑える","燃料を必ず全部分解","静電気を必ず発生"],"answer":3,"explanation":"正解は「酸素との接触と蒸発を抑える」。 泡は窒息・蒸発抑制等に働く。 （復習：B27 p.38）"},{"id":"M5-23","subject":"物理化学","topic_tags":["標識・掲示","消火原理","消火適否"],"question":"粉末消火剤について、誤っているものは。","choices":["冷却が小さく再燃に注意する","燃焼の抑制作用を利用する","適応火災表示を確認する","全ての粉末が全金属火災に適する","ABCとBCでは適応が異なる"],"answer":4,"explanation":"正解は「全ての粉末が全金属火災に適する」。 金属火災には専用薬剤等が必要。汎用粉末を一律適用しない。 （復習：B28 p.39）"},{"id":"M5-24","subject":"物理化学","topic_tags":["状態変化・熱","酸・塩基"],"question":"帯電した物体を近づけ、触れていない導体内の電荷が偏る現象は。","choices":["中和滴定","静電誘導","融解","核分裂","蒸発"],"answer":2,"explanation":"正解は「静電誘導」。 非接触でも電荷の偏りが生じる静電誘導。 （復習：B26 p.37・B32 p.42）"},{"id":"M5-25","subject":"物理化学","topic_tags":["化学反応・計算"],"question":"完全燃焼する炭化水素の主な生成物は。","choices":["金属酸化物","食塩と水","水素と酸素","一酸化炭素と窒素","二酸化炭素と水"],"answer":5,"explanation":"正解は「二酸化炭素と水」。 炭素はCO2、水素はH2Oになる。 （復習：B24 p.35）"},{"id":"M5-26","subject":"性質消火","topic_tags":["引火点・発火点","特殊引火物","石油類の分類"],"question":"その他の液体が1気圧で引火点21℃ちょうど、特殊引火物・アルコール類等に当たらず除外条件もない。品名は。","choices":["第4石油類","第3石油類","第2石油類","第1石油類","特殊引火物"],"answer":3,"explanation":"正解は「第2石油類」。 第2石油類の下限は21℃以上。 （復習：C02 p.47）"},{"id":"M5-27","subject":"性質消火","topic_tags":["指定数量","引火点・発火点","特殊引火物"],"question":"特殊引火物のその他の物品を数値条件で判定する。発火点150℃、引火点−25℃、沸点35℃（1気圧）。判定は。","choices":["沸点が0℃超なので非該当","第4石油類だけ","発火点が100℃超なので絶対に非該当","引火点と沸点の両条件を満たし該当","指定数量10,000L"],"answer":4,"explanation":"正解は「引火点と沸点の両条件を満たし該当」。 Aを満たさなくてもB（引火点−20以下かつ沸点40以下）で該当。 （復習：C04 p.49）"},{"id":"M5-28","subject":"性質消火","topic_tags":["化学反応・計算","特殊引火物","石油類の分類"],"question":"次のア〜ウのうち、正しい記述だけの組合せは。ア アセトアルデヒドは酸化されて酢酸となる。イ 両物質とも法定アルコール類に分類される。ウ 酸化プロピレンは重合反応に注意する。","choices":["ア・イ・ウ","ア","ウ","該当なし","ア・ウ"],"answer":5,"explanation":"正解は「ア・ウ」。 両物質は特殊引火物。反応性と法定分類を区別する。 （復習：C07 p.52）"},{"id":"M5-29","subject":"性質消火","topic_tags":["ガソリン"],"question":"ガソリンの予防上の説明で、誤っているものは。","choices":["液が見えない場所には蒸気も存在しない","低所へ蒸気が流れ得る","液面から離れた火源にも注意する","適合する容器を用いる","静電気に注意する"],"answer":1,"explanation":"正解は「液が見えない場所には蒸気も存在しない」。 蒸気だけが移動し、離れた場所で着火し得る。 （復習：C08 p.53・C01 p.46）"},{"id":"M5-30","subject":"性質消火","topic_tags":["消火適否","ガソリン","特殊引火物"],"question":"第1石油類のうち法令上水溶性のものは。","choices":["アセトン","酢酸エチル","ガソリン","トルエン","ベンゼン"],"answer":1,"explanation":"正解は「アセトン」。 アセトンは水溶性第1石油類。 （復習：C10 p.55）"},{"id":"M5-31","subject":"性質消火","topic_tags":["密度・比重計算","引火点・発火点","灯油・軽油"],"question":"灯油・軽油・重油の資料の読み方で、誤っているものは。","choices":["指定品名を引火点の一例だけで変更しない","製品SDSの条件を確認する","混合物として物性に幅がある","沸点範囲を持つ製品がある","全製品の密度を同じ厳密値とする"],"answer":5,"explanation":"正解は「全製品の密度を同じ厳密値とする」。 製品・温度等による差を無視しない。 （復習：C12 p.57・C15 p.62・C22 p.69）"},{"id":"M5-32","subject":"性質消火","topic_tags":["消火適否","特殊引火物","石油類の分類"],"question":"グリセリンの特徴として正しいものは。","choices":["法定アルコール類で400L","常温の気体","非水溶性で200L","水と混ざり、水より重い第3石油類","特殊引火物50L"],"answer":4,"explanation":"正解は「水と混ざり、水より重い第3石油類」。 グリセリンは三価アルコールだが法定品名は第3石油類水溶性。 （復習：C16 p.63）"},{"id":"M5-33","subject":"性質消火","topic_tags":["ガソリン","灯油・軽油","特殊引火物"],"question":"次のうち、水より重い第4類の例として正しい組合せは。","choices":["軽油・アセトン","二硫化炭素・ニトロベンゼン","ベンゼン・エーテル","ガソリン・トルエン","灯油・エタノール"],"answer":2,"explanation":"正解は「二硫化炭素・ニトロベンゼン」。 両者とも水より重い。 （復習：C06 p.51・C17 p.64・C23 p.76）"},{"id":"M5-34","subject":"性質消火","topic_tags":["指定数量","引火点・発火点","自然発火"],"question":"動植物油類について、誤っているものは。","choices":["法定定義に引火点条件がある","食用由来なら火災危険はない","指定数量は10,000L","乾性油の染みた布は蓄熱に注意","規定の容器等・保管方法による除外がある"],"answer":2,"explanation":"正解は「食用由来なら火災危険はない」。 食品由来でも燃焼・自然発火の危険がある。 （復習：C19 p.66・A39 p.119）"},{"id":"M5-35","subject":"性質消火","topic_tags":["化学反応・計算","燃焼の三要素"],"question":"予防上の優先事項として最も適切な組合せは。","choices":["容器を開放・火で確認","臭いだけで判断・換気不要","漏えい防止・適切な換気・点火源管理・混触防止","漏らす・温める・点火する","どんな液も混合・排水へ放出"],"answer":3,"explanation":"正解は「漏えい防止・適切な換気・点火源管理・混触防止」。 蒸気の発生・滞留・着火を防ぎ、反応性も管理する。 （復習：C21 p.68）"},{"id":"N-P01","subject":"物理化学","topic_tags":["ジエチルエーテル","引火点"],"question":"ジエチルエーテルの引火点について、正しいものはどれか。","choices":["−45℃である","約160℃である","−30℃である","−11℃である","11℃である"],"answer":1,"explanation":"1：正しい。ジエチルエーテルの引火点は−45℃である。 2：誤り。約160℃はジエチルエーテルの発火点であり、引火点ではない。 3：誤り。−30℃は二硫化炭素の引火点である。 4：誤り。−11℃はベンゼンの引火点である。 5：誤り。11℃はメタノールの引火点である。","source":"フェーズ2確定値表（物性数値）に基づく：ジエチルエーテル引火点−45℃"},{"id":"N-P02","subject":"物理化学","topic_tags":["ジエチルエーテル","発火点"],"question":"ジエチルエーテルについて、正しいものはどれか。","choices":["発火点は約160℃である","発火点は−45℃である","液比重は2.6である","蒸気比重は0.71である","燃焼範囲の下限は約50％である"],"answer":1,"explanation":"1：正しい。発火点は約160℃である。 2：誤り。−45℃は引火点であり、発火点ではない。 3：誤り。2.6は蒸気比重であり、液比重は0.71である。 4：誤り。0.71は液比重であり、蒸気比重は2.6である。 5：誤り。燃焼範囲の下限は1.9％であり、約50％ではない。","source":"フェーズ2確定値表（物性数値）に基づく：ジエチルエーテル発火点約160℃、液比重0.71、蒸気比重2.6、燃焼範囲下限1.9％"},{"id":"N-P03","subject":"物理化学","topic_tags":["二硫化炭素","発火点"],"question":"二硫化炭素の発火点について、正しいものはどれか。","choices":["約300℃である","約220℃である","約160℃である","約90℃である","約498℃である"],"answer":4,"explanation":"1：誤り。約300℃はガソリンの発火点である。 2：誤り。約220℃は灯油・軽油の発火点である。 3：誤り。約160℃はジエチルエーテルの発火点である。 4：正しい。二硫化炭素の発火点は約90℃で、非常に低い。 5：誤り。約498℃はベンゼンの発火点である。","source":"フェーズ2確定値表（物性数値）に基づく：二硫化炭素発火点約90℃"},{"id":"N-P04","subject":"性質消火","topic_tags":["二硫化炭素","液比重","例外"],"question":"二硫化炭素について、正しいものはどれか。","choices":["液比重は0.71で水より軽い","液比重は0.88で水より軽い","液比重は1.26で水より重い","液比重は0.79で水より軽い","液比重は4.5で水より重い"],"answer":3,"explanation":"1：誤り。0.71はジエチルエーテルの液比重である。 2：誤り。0.88はベンゼンの液比重である。 3：正しい。液比重1.26で、第4類の中では例外的に水より重い。 4：誤り。0.79はアセトン等の液比重であり、二硫化炭素の値ではない。 5：誤り。4.5は灯油・軽油の蒸気比重であり、液比重ではない。","source":"フェーズ2確定値表（物性数値）に基づく：二硫化炭素液比重1.26"},{"id":"N-P05","subject":"性質消火","topic_tags":["二硫化炭素","燃焼範囲"],"question":"二硫化炭素の燃焼範囲（vol％）について、正しいものはどれか。","choices":["1.4〜7.6％である","3.3〜19％である","1.3〜50％である","1.1〜6.0％である","1.0〜6.0％である"],"answer":3,"explanation":"1：誤り。1.4〜7.6％はガソリンの燃焼範囲である。 2：誤り。3.3〜19％はエタノールの燃焼範囲である。 3：正しい。二硫化炭素の燃焼範囲は1.3〜50％で非常に広い。 4：誤り。1.1〜6.0％は灯油の燃焼範囲である。 5：誤り。1.0〜6.0％は軽油の燃焼範囲である。","source":"フェーズ2確定値表（物性数値）に基づく：二硫化炭素燃焼範囲1.3〜50vol％"},{"id":"N-P06","subject":"性質消火","topic_tags":["ジエチルエーテル","液比重","蒸気比重","概念逆転"],"question":"ジエチルエーテルについて、誤っているものはどれか。","choices":["引火点は−45℃である","発火点は約160℃である","蒸気比重は2.6である","液比重は2.6である","液比重は0.71である"],"answer":4,"explanation":"1：正しい記述。引火点は−45℃である。 2：正しい記述。発火点は約160℃である。 3：正しい記述。蒸気比重は2.6である。 4：誤り。2.6は蒸気比重であり、液比重と取り違えている。液比重は0.71である。 5：正しい記述。液比重は0.71である。","source":"フェーズ2確定値表（物性数値）に基づく：ジエチルエーテル液比重0.71、蒸気比重2.6（液比重と蒸気比重の概念逆転型）"},{"id":"N-P07","subject":"物理化学","topic_tags":["ガソリン","引火点"],"question":"ガソリンの引火点について、正しいものはどれか。","choices":["40℃以上である","13℃である","−11℃である","45℃以上である","−40℃以下である"],"answer":5,"explanation":"1：誤り。40℃以上は灯油の引火点である。 2：誤り。13℃はエタノールの引火点である。 3：誤り。−11℃はベンゼンの引火点である。 4：誤り。45℃以上は軽油の引火点である。 5：正しい。ガソリンの引火点は−40℃以下である。","source":"フェーズ2確定値表（物性数値）に基づく：ガソリン引火点−40℃以下"},{"id":"N-P08","subject":"物理化学","topic_tags":["ガソリン","発火点","概念逆転"],"question":"ガソリンについて、誤っているものはどれか。","choices":["引火点は−40℃以下である","液比重は0.65〜0.75である","蒸気比重は3〜4である","発火点は−40℃以下である","燃焼範囲は1.4〜7.6％である"],"answer":4,"explanation":"1：正しい記述。引火点は−40℃以下である。 2：正しい記述。液比重は0.65〜0.75である。 3：正しい記述。蒸気比重は3〜4である。 4：誤り。−40℃以下は引火点であり、発火点と取り違えている。発火点は約300℃である。 5：正しい記述。燃焼範囲は1.4〜7.6％である。","source":"フェーズ2確定値表（物性数値）に基づく：ガソリン引火点−40℃以下、発火点約300℃（引火点と発火点の概念逆転型）"},{"id":"N-P09","subject":"性質消火","topic_tags":["ガソリン","液比重"],"question":"ガソリンの液比重について、正しいものはどれか。","choices":["0.65〜0.75で水より軽い","1.26で水より重い","0.88〜1.0で水より重いものもある","3〜4で水より重い","0.78〜0.85で水より軽い"],"answer":1,"explanation":"1：正しい。液比重は0.65〜0.75で水より軽い。 2：誤り。1.26は二硫化炭素の液比重である。 3：誤り。その範囲はガソリンの液比重ではない。 4：誤り。3〜4はガソリンの蒸気比重であり、液比重ではない。 5：誤り。0.78〜0.85は灯油の液比重である。","source":"フェーズ2確定値表（物性数値）に基づく：ガソリン液比重0.65〜0.75"},{"id":"N-P10","subject":"性質消火","topic_tags":["ガソリン","燃焼範囲"],"question":"ガソリンの燃焼範囲（vol％）について、正しいものはどれか。","choices":["3.3〜19％である","1.0〜6.0％である","1.3〜50％である","1.1〜6.0％である","1.4〜7.6％である"],"answer":5,"explanation":"1：誤り。3.3〜19％はエタノールの燃焼範囲である。 2：誤り。1.0〜6.0％は軽油の燃焼範囲である。 3：誤り。1.3〜50％は二硫化炭素の燃焼範囲である。 4：誤り。1.1〜6.0％は灯油の燃焼範囲である。 5：正しい。ガソリンの燃焼範囲は1.4〜7.6％である。","source":"フェーズ2確定値表（物性数値）に基づく：ガソリン燃焼範囲1.4〜7.6vol％"},{"id":"N-P11","subject":"物理化学","topic_tags":["ベンゼン","引火点","発火点","概念逆転"],"question":"ベンゼンについて、誤っているものはどれか。","choices":["引火点は−11℃である","液比重は0.88である","蒸気比重は約2.7である","発火点は−11℃である","第1石油類・非水溶性である"],"answer":4,"explanation":"1：正しい記述。引火点は−11℃である。 2：正しい記述。液比重は0.88である。 3：正しい記述。蒸気比重は約2.7（分子量78÷29）である。 4：誤り。−11℃は引火点であり、発火点と取り違えている。発火点は約498℃である。 5：正しい記述。ベンゼンは第1石油類・非水溶性である。","source":"フェーズ2確定値表（物性数値）に基づく：ベンゼン引火点−11℃、発火点約498℃（概念逆転型）"},{"id":"N-P12","subject":"性質消火","topic_tags":["ベンゼン","蒸気比重"],"question":"ベンゼンについて、正しいものはどれか。","choices":["蒸気比重は約2.7で空気より重い","蒸気比重は0.88で空気より軽い","液比重は約2.7で水より重い","液比重は1.26で水より重い","蒸気比重は1.1で空気とほぼ同じである"],"answer":1,"explanation":"1：正しい。蒸気比重は約2.7（78÷29）で空気より重い。 2：誤り。0.88は液比重であり、蒸気比重ではない。また空気より軽くない。 3：誤り。約2.7は蒸気比重であり、液比重は0.88である。 4：誤り。1.26は二硫化炭素の液比重である。 5：誤り。1.1はメタノールの蒸気比重である。","source":"フェーズ2確定値表（物性数値）に基づく：ベンゼン液比重0.88、蒸気比重約2.7"},{"id":"N-P13","subject":"物理化学","topic_tags":["アセトン","発火点"],"question":"アセトンについて、正しいものはどれか。","choices":["発火点は約220℃である","発火点は約300℃である","発火点は約465℃である","発火点は約90℃である","発火点は約160℃である"],"answer":3,"explanation":"1：誤り。約220℃は灯油・軽油の発火点である。 2：誤り。約300℃はガソリンの発火点である。 3：正しい。アセトンの発火点は約465℃である。 4：誤り。約90℃は二硫化炭素の発火点である。 5：誤り。約160℃はジエチルエーテルの発火点である。","source":"フェーズ2確定値表（物性数値）に基づく：アセトン発火点約465℃"},{"id":"N-P14","subject":"性質消火","topic_tags":["アセトン","蒸気比重","液比重","概念逆転"],"question":"アセトンについて、誤っているものはどれか。","choices":["液比重は0.79である","蒸気比重は2.0である","発火点は約465℃である","蒸気比重は0.79である","引火点は約−20℃前後と低い"],"answer":4,"explanation":"1：正しい記述。液比重は0.79である。 2：正しい記述。蒸気比重は2.0である。 3：正しい記述。発火点は約465℃である。 4：誤り。0.79は液比重であり、蒸気比重と取り違えている。蒸気比重は2.0である。 5：正しい記述。引火点は約−20℃前後（概数表記）である。","source":"フェーズ2確定値表（物性数値）に基づく：アセトン液比重0.79、蒸気比重2.0、引火点は約−20℃前後の概数表記のみ（概念逆転型）"},{"id":"N-P15","subject":"物理化学","topic_tags":["メタノール","引火点"],"question":"メタノールの引火点について、正しいものはどれか。","choices":["11℃である","13℃である","−11℃である","40℃以上である","−30℃である"],"answer":1,"explanation":"1：正しい。メタノールの引火点は11℃である。 2：誤り。13℃はエタノールの引火点である。 3：誤り。−11℃はベンゼンの引火点である。 4：誤り。40℃以上は灯油の引火点である。 5：誤り。−30℃は二硫化炭素の引火点である。","source":"フェーズ2確定値表（物性数値）に基づく：メタノール引火点11℃"},{"id":"N-P16","subject":"物理化学","topic_tags":["メタノール","エタノール","発火点"],"question":"発火点の組合せとして、正しいものはどれか。","choices":["メタノール約363℃・ エタノール約385℃","メタノール約385℃・ エタノール約363℃","メタノール約220℃・ エタノール約300℃","メタノール約465℃・ エタノール約498℃","メタノール約90℃・ エタノール約160℃"],"answer":2,"explanation":"1：誤り。メタノールとエタノールの値が逆である。 2：正しい。メタノール約385℃、エタノール約363℃である。 3：誤り。約220℃は灯油・軽油、約300℃はガソリンの発火点である。 4：誤り。約465℃はアセトン、約498℃はベンゼンの発火点である。 5：誤り。約90℃は二硫化炭素、約160℃はジエチルエーテルの発火点である。","source":"フェーズ2確定値表（物性数値）に基づく：メタノール発火点約385℃、エタノール発火点約363℃"},{"id":"N-P17","subject":"物理化学","topic_tags":["エタノール","引火点"],"question":"エタノールについて、正しいものはどれか。","choices":["引火点は11℃である","引火点は13℃である","引火点は−45℃である","引火点は40℃以上である","引火点は45℃以上である"],"answer":2,"explanation":"1：誤り。11℃はメタノールの引火点である。 2：正しい。エタノールの引火点は13℃である。 3：誤り。−45℃はジエチルエーテルの引火点である。 4：誤り。40℃以上は灯油の引火点である。 5：誤り。45℃以上は軽油の引火点である。","source":"フェーズ2確定値表（物性数値）に基づく：エタノール引火点13℃"},{"id":"N-P18","subject":"性質消火","topic_tags":["エタノール","燃焼範囲"],"question":"エタノールの燃焼範囲（vol％）について、正しいものはどれか。","choices":["1.4〜7.6％である","1.1〜6.0％である","3.3〜19％である","1.3〜50％である","1.0〜6.0％である"],"answer":3,"explanation":"1：誤り。1.4〜7.6％はガソリンの燃焼範囲である。 2：誤り。1.1〜6.0％は灯油の燃焼範囲である。 3：正しい。エタノールの燃焼範囲は3.3〜19％である。 4：誤り。1.3〜50％は二硫化炭素の燃焼範囲である。 5：誤り。1.0〜6.0％は軽油の燃焼範囲である。","source":"フェーズ2確定値表（物性数値）に基づく：エタノール燃焼範囲3.3〜19vol％"},{"id":"N-P19","subject":"性質消火","topic_tags":["メタノール","蒸気比重","液比重","概念逆転"],"question":"メタノールについて、誤っているものはどれか。","choices":["引火点は11℃である","発火点は約385℃である","液比重は0.79である","蒸気比重は1.1である","蒸気比重は0.79である"],"answer":5,"explanation":"1：正しい記述。引火点は11℃である。 2：正しい記述。発火点は約385℃である。 3：正しい記述。液比重は0.79である。 4：正しい記述。蒸気比重は1.1である。 5：誤り。0.79は液比重であり、蒸気比重と取り違えている。蒸気比重は1.1である。","source":"フェーズ2確定値表（物性数値）に基づく：メタノール液比重0.79、蒸気比重1.1（概念逆転型）"},{"id":"N-P20","subject":"物理化学","topic_tags":["灯油","引火点"],"question":"灯油の引火点について、正しいものはどれか。","choices":["−40℃以下である","11℃である","13℃である","70℃以上200℃未満である","40℃以上である"],"answer":5,"explanation":"1：誤り。−40℃以下はガソリンの引火点である。 2：誤り。11℃はメタノールの引火点である。 3：誤り。13℃はエタノールの引火点である。 4：誤り。70℃以上200℃未満は第3石油類（重油）の区分定義である。 5：正しい。灯油の引火点は40℃以上である。","source":"フェーズ2確定値表（物性数値）に基づく：灯油引火点40℃以上"},{"id":"N-P21","subject":"物理化学","topic_tags":["灯油","発火点"],"question":"灯油の発火点について、正しいものはどれか。","choices":["約90℃である","約160℃である","約220℃である","約300℃である","約363℃である"],"answer":3,"explanation":"1：誤り。約90℃は二硫化炭素の発火点である。 2：誤り。約160℃はジエチルエーテルの発火点である。 3：正しい。灯油の発火点は約220℃である。 4：誤り。約300℃はガソリンの発火点である。 5：誤り。約363℃はエタノールの発火点である。","source":"フェーズ2確定値表（物性数値）に基づく：灯油発火点約220℃"},{"id":"N-P22","subject":"性質消火","topic_tags":["灯油","蒸気比重","液比重","概念逆転"],"question":"灯油について、誤っているものはどれか。","choices":["引火点は40℃以上である","発火点は約220℃である","液比重は0.78〜0.85である","蒸気比重は4.5である","蒸気比重は約0.8である"],"answer":5,"explanation":"1：正しい記述。引火点は40℃以上である。 2：正しい記述。発火点は約220℃である。 3：正しい記述。液比重は0.78〜0.85である。 4：正しい記述。蒸気比重は4.5である。 5：誤り。約0.8は液比重（0.78〜0.85）側の値であり、蒸気比重と取り違えている。蒸気比重は4.5である。","source":"フェーズ2確定値表（物性数値）に基づく：灯油液比重0.78〜0.85、蒸気比重4.5（概念逆転型）"},{"id":"N-P23","subject":"性質消火","topic_tags":["灯油","燃焼範囲"],"question":"灯油の燃焼範囲（vol％）について、正しいものはどれか。","choices":["1.1〜6.0％である","1.0〜6.0％である","1.4〜7.6％である","3.3〜19％である","1.3〜50％である"],"answer":1,"explanation":"1：正しい。灯油の燃焼範囲は1.1〜6.0％である。 2：誤り。1.0〜6.0％は軽油の燃焼範囲であり、下限が異なる。 3：誤り。1.4〜7.6％はガソリンの燃焼範囲である。 4：誤り。3.3〜19％はエタノールの燃焼範囲である。 5：誤り。1.3〜50％は二硫化炭素の燃焼範囲である。","source":"フェーズ2確定値表（物性数値）に基づく：灯油燃焼範囲1.1〜6.0vol％"},{"id":"N-P24","subject":"物理化学","topic_tags":["軽油","引火点"],"question":"軽油の引火点について、正しいものはどれか。","choices":["40℃以上である","70℃以上200℃未満である","−40℃以下である","11℃である","45℃以上である"],"answer":5,"explanation":"1：誤り。40℃以上は灯油の引火点であり、軽油とは下限が異なる。 2：誤り。70℃以上200℃未満は第3石油類（重油）の区分定義である。 3：誤り。−40℃以下はガソリンの引火点である。 4：誤り。11℃はメタノールの引火点である。 5：正しい。軽油の引火点は45℃以上である。","source":"フェーズ2確定値表（物性数値）に基づく：軽油引火点45℃以上"},{"id":"N-P25","subject":"物理化学","topic_tags":["軽油","発火点"],"question":"軽油の発火点について、正しいものはどれか。","choices":["約90℃である","約160℃である","約300℃である","約385℃である","約220℃である"],"answer":5,"explanation":"1：誤り。約90℃は二硫化炭素の発火点である。 2：誤り。約160℃はジエチルエーテルの発火点である。 3：誤り。約300℃はガソリンの発火点である。 4：誤り。約385℃はメタノールの発火点である。 5：正しい。軽油の発火点は約220℃（試験標準）である。","source":"フェーズ2確定値表に基づく：軽油発火点約220℃（試験標準、確定値C1の同一問題併記禁止条件を遵守）"},{"id":"N-P26","subject":"性質消火","topic_tags":["軽油","燃焼範囲","液比重"],"question":"軽油について、正しいものはどれか。","choices":["燃焼範囲は1.1〜6.0％である","燃焼範囲は1.0〜6.0％である","液比重は0.65〜0.75である","蒸気比重は0.80〜0.86である","引火点は40℃以上である"],"answer":2,"explanation":"1：誤り。1.1〜6.0％は灯油の燃焼範囲である。 2：正しい。軽油の燃焼範囲は1.0〜6.0％である。 3：誤り。0.65〜0.75はガソリンの液比重である。軽油は0.80〜0.86である。 4：誤り。0.80〜0.86は液比重であり、蒸気比重は4.5である。 5：誤り。40℃以上は灯油の引火点であり、軽油は45℃以上である。","source":"フェーズ2確定値表（物性数値）に基づく：軽油燃焼範囲1.0〜6.0vol％、液比重0.80〜0.86、蒸気比重4.5"},{"id":"N-P27","subject":"性質消火","topic_tags":["重油","第3石油類","引火点"],"question":"重油（第3石油類）の引火点について、正しいものはどれか。","choices":["40℃以上である","45℃以上である","70℃以上200℃未満である","200℃以上250℃未満である","21℃以上70℃未満である"],"answer":3,"explanation":"1：誤り。40℃以上は灯油など第2石油類側の値である。 2：誤り。45℃以上は軽油の引火点である。 3：正しい。第3石油類の区分定義は引火点70℃以上200℃未満であり、重油はこの区分で問う。製品規格上60℃台の製品もあり得るが、試験では区分定義で判断する。 4：誤り。200℃以上250℃未満は第4石油類の区分である。 5：誤り。21℃以上70℃未満は第2石油類の区分であり、第3石油類ではない。","source":"フェーズ2確定値表（物性数値）に基づく：重油は品名区分の定義「第3石油類＝引火点70℃以上200℃未満」で問う（確定値C7）"},{"id":"N-P28","subject":"性質消火","topic_tags":["重油","液比重"],"question":"重油の液比重について、正しいものはどれか。","choices":["0.65〜0.75である","0.78〜0.85である","0.86〜1.0である","1.26である","3〜4である"],"answer":3,"explanation":"1：誤り。0.65〜0.75はガソリンの液比重である。 2：誤り。0.78〜0.85は灯油の液比重である。 3：正しい。重油の液比重は0.86〜1.0である。 4：誤り。1.26は二硫化炭素の液比重である。 5：誤り。3〜4はガソリンの蒸気比重である。","source":"フェーズ2確定値表（物性数値）に基づく：重油液比重0.86〜1.0"},{"id":"N-P29","subject":"性質消火","topic_tags":["ギヤー油","第4石油類","引火点"],"question":"ギヤー油等（第4石油類）について、正しいものはどれか。","choices":["引火点は70℃以上200℃未満である","引火点は200℃以上250℃未満である","引火点は40℃以上である","液比重は0.65〜0.75である","液比重は1.26である"],"answer":2,"explanation":"1：誤り。70℃以上200℃未満は第3石油類の区分である。 2：正しい。第4石油類の引火点は200℃以上250℃未満である。 3：誤り。40℃以上は灯油の引火点である。 4：誤り。0.65〜0.75はガソリンの液比重である。ギヤー油等は0.9〜1.0である。 5：誤り。1.26は二硫化炭素の液比重である。","source":"フェーズ2確定値表（物性数値）に基づく：ギヤー油等引火点200℃以上250℃未満、液比重0.9〜1.0"},{"id":"N-P30","subject":"物理化学","topic_tags":["横断","引火点","順序"],"question":"次に挙げる物質を引火点の低い順に並べたものとして、正しいものはどれか。","choices":["二硫化炭素 → ジエチルエーテル → ベンゼン → メタノール","ジエチルエーテル → 二硫化炭素 → ベンゼン → メタノール","ベンゼン → 二硫化炭素 → ジエチルエーテル → メタノール","メタノール → ベンゼン → 二硫化炭素 → ジエチルエーテル","ジエチルエーテル → ベンゼン → 二硫化炭素 → メタノール"],"answer":2,"explanation":"1：誤り。ジエチルエーテル（−45℃）が二硫化炭素（−30℃）より低いので順序が逆である。 2：正しい。−45℃（ジエチルエーテル）→−30℃（二硫化炭素）→−11℃（ベンゼン）→11℃（メタノール）の順である。 3：誤り。ベンゼン（−11℃）は二硫化炭素・ジエチルエーテルより引火点が高い。 4：誤り。メタノール（11℃）が最も高く、先頭にはならない。 5：誤り。ベンゼン（−11℃）と二硫化炭素（−30℃）の順序が逆である。","source":"フェーズ2確定値表（物性数値）に基づく：引火点 ジエチルエーテル−45℃、二硫化炭素−30℃、ベンゼン−11℃、メタノール11℃"},{"id":"N-P31","subject":"物理化学","topic_tags":["横断","発火点","順序"],"question":"次に挙げる物質を発火点の低い順に並べたものとして、正しいものはどれか。","choices":["ガソリン → 灯油 → ジエチルエーテル → 二硫化炭素","二硫化炭素 → ジエチルエーテル → 灯油 → ガソリン","ジエチルエーテル → 二硫化炭素 → 灯油 → ガソリン","灯油 → 二硫化炭素 → ジエチルエーテル → ガソリン","二硫化炭素 → 灯油 → ジエチルエーテル → ガソリン"],"answer":2,"explanation":"1：誤り。高い順になっており、低い順ではない。 2：正しい。約90℃（二硫化炭素）→約160℃（ジエチルエーテル）→約220℃（灯油）→約300℃（ガソリン）の順である。 3：誤り。二硫化炭素（約90℃）がジエチルエーテル（約160℃）より低い。 4：誤り。灯油（約220℃）は二硫化炭素・ジエチルエーテルより高い。 5：誤り。灯油（約220℃）とジエチルエーテル（約160℃）の順序が逆である。","source":"フェーズ2確定値表（物性数値）に基づく：発火点 二硫化炭素約90℃、ジエチルエーテル約160℃、灯油約220℃、ガソリン約300℃"},{"id":"N-P32","subject":"性質消火","topic_tags":["横断","液比重","蒸気比重","概念逆転"],"question":"第4類の性質について、誤っているものはどれか。","choices":["二硫化炭素の液比重は1.26で水より重い","ガソリンの蒸気比重は3〜4で空気より重い","灯油の蒸気比重は4.5で空気より重い","軽油の蒸気比重は0.80〜0.86で空気より軽い","ベンゼンの蒸気比重は約2.7で空気より重い"],"answer":4,"explanation":"1：正しい記述。二硫化炭素は例外的に水より重い。 2：正しい記述。ガソリンの蒸気比重は3〜4である。 3：正しい記述。灯油の蒸気比重は4.5である。 4：誤り。0.80〜0.86は軽油の液比重であり、蒸気比重と取り違えている。蒸気比重は4.5で空気より重い。 5：正しい記述。ベンゼンの蒸気比重は約2.7である。","source":"フェーズ2確定値表（物性数値）に基づく：軽油液比重0.80〜0.86、蒸気比重4.5（液比重と蒸気比重の概念逆転型・横断）"},{"id":"N-P33","subject":"性質消火","topic_tags":["横断","燃焼範囲"],"question":"燃焼範囲について、正しいものはどれか。","choices":["最も広いのはガソリン（1.4〜7.6％）である","二硫化炭素は1.3〜50％で非常に広い","エタノールは1.0〜6.0％である","灯油は3.3〜19％である","軽油は1.3〜50％である"],"answer":2,"explanation":"1：誤り。ガソリンの範囲は二硫化炭素より狭い。 2：正しい。二硫化炭素の燃焼範囲は1.3〜50％で非常に広い。 3：誤り。1.0〜6.0％は軽油の燃焼範囲であり、エタノールは3.3〜19％である。 4：誤り。3.3〜19％はエタノールの燃焼範囲であり、灯油は1.1〜6.0％である。 5：誤り。1.3〜50％は二硫化炭素の燃焼範囲であり、軽油は1.0〜6.0％である。","source":"フェーズ2確定値表（物性数値）に基づく：燃焼範囲 二硫化炭素1.3〜50％、エタノール3.3〜19％、灯油1.1〜6.0％、軽油1.0〜6.0％、ガソリン1.4〜7.6％"},{"id":"N-P34","subject":"物理化学","topic_tags":["横断","引火点","発火点","概念逆転"],"question":"引火点と発火点について、誤っているものはどれか。","choices":["ジエチルエーテルの引火点は−45℃、発火点は約160℃である","二硫化炭素の引火点は−30℃、発火点は約90℃である","エタノールの引火点は13℃、発火点は約363℃である","灯油の引火点は約220℃、発火点は40℃以上である","ベンゼンの引火点は−11℃、発火点は約498℃である"],"answer":4,"explanation":"1：正しい記述。引火点−45℃、発火点約160℃である。 2：正しい記述。引火点−30℃、発火点約90℃である。 3：正しい記述。引火点13℃、発火点約363℃である。 4：誤り。灯油は引火点40℃以上、発火点約220℃であり、両者が逆転している。 5：正しい記述。引火点−11℃、発火点約498℃である。","source":"フェーズ2確定値表（物性数値）に基づく：灯油引火点40℃以上、発火点約220℃（引火点と発火点の概念逆転型・横断）"},{"answer":4,"choices":["1.1","1.6","2.0","2.7","3.5"],"explanation":"手順1: 分子量を求める。C6H6 = 12×6 + 1×6 = 72 + 6 = 78。手順2: 蒸気比重 = 分子量 ÷ 空気の平均分子量29 なので、78 ÷ 29 = 2.689… ≒ 2.7。誤答の考え方: 1.1はメタノール（分子量32）程度の値との取り違え、2.0はアセトン（分子量58）との取り違え、1.6はエタノール（分子量46）との取り違えである。また炭素分だけ（72÷29≒2.5）のように水素分を落とすと正しい値にならない。","id":"N-C01","question":"ベンゼン C6H6 の蒸気比重はいくらか。最も近い値を選べ。ただし、原子量は C=12、H=1 とし、空気の平均分子量は29とする。","source":"蒸気比重 = 分子量 ÷ 29（空気の平均分子量29）。原子量 C=12、H=1。","subject":"物理化学","topic_tags":["蒸気比重","分子量","ベンゼン"]},{"answer":3,"choices":["1.0","1.5","2.0","2.6","3.0"],"explanation":"手順1: 分子量を求める。C3H6O = 12×3 + 1×6 + 16×1 = 36 + 6 + 16 = 58。手順2: 蒸気比重 = 58 ÷ 29 = 2.0（割り切れる）。誤答の考え方: 酸素の原子量16を落として (36+6)÷29 ≒ 1.45 → 1.5 を選ぶミス、炭素の個数を4と数え違えて分子量を70としてしまうミス（70÷29≒2.4〜2.6側）などがある。組成式の個数と酸素分を忘れないこと。","id":"N-C02","question":"アセトン C3H6O の蒸気比重はいくらか。ただし、原子量は C=12、H=1、O=16 とし、空気の平均分子量は29とする。","source":"蒸気比重 = 分子量 ÷ 29（空気の平均分子量29）。原子量 C=12、H=1、O=16。","subject":"物理化学","topic_tags":["蒸気比重","分子量","アセトン"]},{"answer":2,"choices":["0.55","1.1","1.6","2.2","2.9"],"explanation":"手順1: 分子量を求める。CH4O = 12×1 + 1×4 + 16×1 = 12 + 4 + 16 = 32。手順2: 蒸気比重 = 32 ÷ 29 = 1.103… ≒ 1.1。誤答の考え方: 1.6はエタノール（分子量46、46÷29≒1.6）との取り違え。0.55は分子量を半分にしてしまうミス、2.2は分子量を2倍（64÷29）にしてしまうミスである。メタノールは炭素が1個しかないことに注意する。","id":"N-C03","question":"メタノール CH4O の蒸気比重はいくらか。最も近い値を選べ。ただし、原子量は C=12、H=1、O=16 とし、空気の平均分子量は29とする。","source":"蒸気比重 = 分子量 ÷ 29（空気の平均分子量29）。原子量 C=12、H=1、O=16。","subject":"物理化学","topic_tags":["蒸気比重","分子量","メタノール"]},{"answer":5,"choices":["0.5","0.75","1.25","1.5","1.0"],"explanation":"手順1: 品名ごとに倍数を出す。特殊引火物: 25 ÷ 50 = 0.5。第1石油類（非水溶性）: 100 ÷ 200 = 0.5。手順2: 異なる品名の倍数は合算するので、0.5 + 0.5 = 1.0。誤答の考え方: 0.5は一方の品名分だけで合算を忘れたミス、1.5は貯蔵量同士を足してから（125L）代表値で割るような取り違え、1.25や0.75は片方の指定数量を取り違えた計算である。倍数は品名ごとに計算してから足す。","id":"N-C04","question":"特殊引火物を25L、第1石油類（非水溶性）を100L貯蔵している。指定数量の倍数の合計はいくらか。ただし、指定数量は特殊引火物50L、第1石油類（非水溶性）200Lとする。","source":"消防法の指定数量: 特殊引火物50L、第1石油類（非水溶性）200L。複数品名の場合は各倍数を合算する。","subject":"法令","topic_tags":["指定数量","倍数計算","合算"]},{"answer":1,"choices":["15,000L","12,000L","6,000L","2,500L","30,000L"],"explanation":"手順1: 倍数の定義は「倍数 = 貯蔵量 ÷ 指定数量」。手順2: 逆算すると 貯蔵量 = 倍数 × 指定数量 = 2.5 × 6,000 = 15,000L。誤答の考え方: 12,000Lは倍数を2倍として計算したミス、30,000Lは倍数を5倍と取り違えたミス、2,500Lは倍数の数字2.5にそのまま1,000を掛けただけのミスである。逆算では指定数量に倍数を掛ける。","id":"N-C05","question":"第4石油類の貯蔵量が、指定数量の倍数で2.5倍に当たるとき、その貯蔵量は何Lか。ただし、第4石油類の指定数量は6,000Lとする。","source":"消防法の指定数量: 第4石油類6,000L。倍数 = 貯蔵量 ÷ 指定数量。","subject":"法令","topic_tags":["指定数量","倍数計算","逆算","第4石油類"]},{"answer":4,"choices":["0.1","0.4","5.0","0.2","1.0"],"explanation":"手順1: 倍数 = 貯蔵量 ÷ 指定数量 = 400 ÷ 2,000 = 0.2。手順2: 判定への応用として、0.2 = 1/5 であり、「指定数量の1/5以上1未満」に当たるため、この貯蔵は少量危険物として市町村条例の規制対象になる範囲である。誤答の考え方: 0.4は指定数量を非水溶性の1,000Lと取り違えたミス（400÷1,000=0.4）、0.1は指定数量を第3石油類（水溶性）の4,000Lと取り違えたミス（400÷4,000=0.1）、5.0は割り算の分子・分母を逆にしたミス（2,000÷400=5.0）、1.0は指定数量をアルコール類の400Lと取り違えたミス（400÷400=1.0）である。水溶性・非水溶性の区別が重要である。","id":"N-C06","question":"第2石油類（水溶性）を400L貯蔵している。指定数量の倍数はいくらか。ただし、第2石油類（水溶性）の指定数量は2,000Lとする。","source":"消防法の指定数量: 第2石油類（水溶性）2,000L（非水溶性は1,000L）。少量危険物は指定数量の1/5以上1未満。","subject":"法令","topic_tags":["指定数量","倍数計算","少量危険物"]},{"answer":2,"choices":["10kJ","20kJ","5kJ","40kJ","2kJ"],"explanation":"手順1: 公式 Q = m × c × ΔT に代入する。Q = 500g × 2.0 J/(g・℃) × 20℃。手順2: 500 × 2.0 = 1,000、1,000 × 20 = 20,000J = 20kJ。誤答の考え方: 10kJは温度変化を10℃としてしまったミス、40kJは質量を2倍に数えたミス、5kJは比熱を0.5としてしまったミス、2kJはJからkJへの換算（÷1,000）を誤った桁違いである。単位換算まで含めて確認すること。","id":"N-C07","question":"ある液体（設定値: 比熱2.0 J/(g・℃)）500gを20℃温度上昇させるのに必要な熱量は何kJか。","source":"熱量の公式 Q = m（質量）× c（比熱）× ΔT（温度変化）。比熱・質量は問題文の設定値を使用。","subject":"物理化学","topic_tags":["比熱","熱量","Q=mcΔT"]},{"answer":5,"choices":["10℃","15℃","30℃","60℃","20℃"],"explanation":"手順1: Q = m × c × ΔT を ΔT について解くと、ΔT = Q ÷ (m × c)。手順2: m × c = 600 × 3.0 = 1,800。手順3: ΔT = 36,000 ÷ 1,800 = 20℃。誤答の考え方: 60℃は比熱で割るのを忘れて 36,000 ÷ 600 = 60 としたミス、30℃は比熱を2.0と取り違えたミス、10℃は熱量を18,000Jと半分に読み違えたミスである。逆算では質量と比熱の両方で割る。","id":"N-C08","question":"ある液体（設定値: 比熱3.0 J/(g・℃)）600gに36,000Jの熱量を加えた。温度上昇は何℃か。ただし、熱の逃げはないものとする。","source":"熱量の公式 Q = m × c × ΔT の変形 ΔT = Q ÷ (m × c)。比熱・質量・熱量は問題文の設定値を使用。","subject":"物理化学","topic_tags":["比熱","熱量","温度上昇","逆算"]},{"answer":3,"choices":["40℃","60℃","50℃","55℃","45℃"],"explanation":"手順1: 同じ液体・同じ質量どうしの混合では、熱量の収支は「高温側が失う熱量 = 低温側が得る熱量」。手順2: 質量と比熱が等しいため、混合温度は単純平均になる: (80 + 20) ÷ 2 = 50℃。手順3: 検算すると、高温側は 80→50 で30℃分を失い、低温側は 20→50 で30℃分を得て釣り合う。誤答の考え方: 60℃は高温側に寄せてしまった平均の取り違え、40℃は低温側に寄せた取り違えである。質量が等しい場合に限って単純平均になる点に注意する（質量が違えば加重平均になる）。","id":"N-C09","question":"同じ液体（設定値: 比熱は等しいものとする）について、80℃の液体1kgと20℃の液体1kgを混ぜた。熱の逃げがないとき、混合後の温度は何℃か。","source":"熱量保存: 失う熱量 = 得る熱量（Q = m × c × ΔT）。質量・比熱が等しい場合は混合温度は両温度の平均。温度は問題文の設定値を使用。","subject":"物理化学","topic_tags":["比熱","熱量","混合温度"]},{"answer":1,"choices":["5.0%","0.5%","50%","2.5%","10%"],"explanation":"手順1: 蒸気濃度(vol%) = 蒸気の体積 ÷ 全体の体積 × 100 = 25 ÷ 500 × 100。手順2: 25 ÷ 500 = 0.05、×100 = 5.0%。手順3: 判定すると、ガソリンの燃焼範囲1.4〜7.6%の範囲内にあるため、点火源があれば燃焼・爆発のおそれがある濃度である。誤答の考え方: 50%は×100の処理と割り算の桁を誤ったミス、0.5%は÷500を÷5,000としてしまった桁違い、2.5%は蒸気量を半分に読み違えたミスである。","id":"N-C10","question":"密閉容器（内容積500L）の中にガソリンの蒸気が25L（体積）含まれている。蒸気濃度は何vol%か。ただし、ガソリンの燃焼範囲は1.4〜7.6%とする。","source":"蒸気濃度(vol%) = 蒸気体積 ÷ 全体体積 × 100。ガソリンの燃焼範囲1.4〜7.6%。","subject":"物理化学","topic_tags":["燃焼範囲","蒸気濃度","ガソリン"]},{"answer":4,"choices":["1.0%","2.0%","3.3%","3.0%","19%"],"explanation":"手順1: 全体の体積は空気と蒸気の合計で、970 + 30 = 1,000L。手順2: 蒸気濃度 = 30 ÷ 1,000 × 100 = 3.0%。手順3: 判定すると、エタノールの燃焼下限3.3%を下回っているため、この濃度では燃焼範囲外（希薄すぎて燃焼しない）である。誤答の考え方: 3.3%と19%は燃焼範囲の下限・上限の値そのものを答えと取り違えたもの、1.0%や2.0%は割り算の桁・蒸気量の読み違えによるミスである。分母は「空気＋蒸気」の全体量を使う点に注意する。","id":"N-C11","question":"空気970Lとエタノールの蒸気30Lが混合した気体がある。エタノールの蒸気濃度は何vol%か。ただし、エタノールの燃焼範囲は3.3〜19%とする。","source":"蒸気濃度(vol%) = 蒸気体積 ÷ 全体（空気＋蒸気）体積 × 100。エタノールの燃焼範囲3.3〜19%。","subject":"物理化学","topic_tags":["燃焼範囲","蒸気濃度","エタノール"]},{"answer":2,"choices":["0.6%","6.0%","18%","3.0%","60%"],"explanation":"手順1: 蒸気濃度 = 18 ÷ 300 × 100。手順2: 18 ÷ 300 = 0.06、×100 = 6.0%。手順3: 判定すると、灯油の燃焼範囲1.1〜6.0%の上限ちょうどに当たる濃度であり、燃焼範囲の境界上にある（これより濃くなると範囲を外れるが、安全側とはいえない濃度である）。誤答の考え方: 0.6%は桁を1つ落としたミス、60%は桁を1つ上げたミス、18%は蒸気量の数字をそのまま%にしたミス、3.0%は蒸気量を半分に読み違えたミスである。","id":"N-C12","question":"密閉容器（内容積300L）の中に灯油の蒸気が18L（体積）含まれている。蒸気濃度は何vol%か。ただし、灯油の燃焼範囲は1.1〜6.0%とする。","source":"蒸気濃度(vol%) = 蒸気体積 ÷ 全体体積 × 100。灯油の燃焼範囲1.1〜6.0%。","subject":"物理化学","topic_tags":["燃焼範囲","蒸気濃度","灯油"]},{"answer":5,"choices":["12L","6L","4L","2L","3L"],"explanation":"手順1: 温度一定のときはボイルの法則 P1×V1 = P2×V2 を使う。手順2: 100 × 6 = 200 × V2 なので、V2 = 600 ÷ 200 = 3L。手順3: 圧力が2倍になったので体積は半分になることと一致し、検算できる。誤答の考え方: 12Lは圧力と体積を比例関係と取り違えて2倍にしたミス（実際は反比例）、6Lは圧力変化を無視したもの、2Lや4Lは圧力の比の取り違えである。圧力を上げると体積は減る（反比例）が要点である。","id":"N-C13","question":"温度一定で、圧力100kPaの気体6Lを圧縮して圧力を200kPaにした。気体の体積は何Lになるか。","source":"ボイルの法則: 温度一定で P1V1 = P2V2（圧力と体積は反比例）。","subject":"物理化学","topic_tags":["ボイルの法則","圧力","体積"]},{"answer":3,"choices":["3.5L","14.1L","4.0L","3.2L","12L"],"explanation":"手順1: 圧力一定のときはシャルルの法則 V1÷T1 = V2÷T2 を使う。温度は必ず絶対温度（K）に換算する: 27℃ = 27 + 273 = 300K、127℃ = 127 + 273 = 400K。手順2: V2 = V1 × T2 ÷ T1 = 3 × 400 ÷ 300 = 4.0L。誤答の考え方: 14.1Lは℃のまま計算した典型的なミス（3 × 127 ÷ 27 ≒ 14.1）。シャルルの法則では℃のままでは計算できない。3.5Lや3.2Lは温度比の取り違えである。","id":"N-C14","question":"圧力一定で、27℃の気体3Lを127℃まで加熱した。気体の体積は何Lになるか。","source":"シャルルの法則: 圧力一定で V1/T1 = V2/T2。Tは絶対温度（K = ℃ + 273）。","subject":"物理化学","topic_tags":["シャルルの法則","絶対温度","体積"]},{"answer":1,"choices":["6L","10.7L","8L","4L","3L"],"explanation":"手順1: 絶対温度に換算する: 127℃ = 400K、27℃ = 300K。手順2: シャルルの法則より V2 = V1 × T2 ÷ T1 = 8 × 300 ÷ 400 = 6L。手順3: 冷却したので体積は元の8Lより小さくなっており、方向も合っている。誤答の考え方: 10.7Lは℃のまま計算し、しかも比を逆にしたミス（8 × 127 ÷ 27 ではなく、正しくは絶対温度で 8 × 300 ÷ 400）。4Lは温度比を半分と取り違えたミス、8Lは温度変化を無視したものである。","id":"N-C15","question":"圧力一定で、127℃の気体8Lを27℃まで冷却した。気体の体積は何Lになるか。","source":"シャルルの法則: 圧力一定で V1/T1 = V2/T2。Tは絶対温度（K = ℃ + 273）。","subject":"物理化学","topic_tags":["シャルルの法則","絶対温度","冷却"]},{"answer":4,"choices":["2L","10L","200L","20L","5L"],"explanation":"手順1: 体積増加量の公式 ΔV = V × β × ΔT に代入する（V:元の体積、β:体積膨張率、ΔT:温度変化）。手順2: ΔV = 1,000 × 0.001 × 20 = 1 × 20 = 20L。誤答の考え方: 200Lは膨張率を0.01/℃と桁を取り違えたミス、2Lは温度変化を2℃と読み違えたミス、10Lは温度変化を半分の10℃としたミスである。膨張率の桁（0.001）に注意すること。","id":"N-C16","question":"ある液体1,000Lを20℃温度上昇させた。体積の増加量は何Lか。ただし、この液体の体積膨張率（設定値）は0.001/℃とする。","source":"体積膨張: ΔV = V × β × ΔT。体積膨張率は問題文の設定値を使用。","subject":"物理化学","topic_tags":["熱膨張","体積膨張"]},{"answer":2,"choices":["0.6mm","6mm","60mm","1.2mm","12mm"],"explanation":"手順1: 線膨張の公式 ΔL = L × α × ΔT に代入する。手順2: ΔL = 10m × 1.2×10^-5/℃ × 50℃ = 10 × 1.2 × 50 × 10^-5 m = 600 × 10^-5 m = 0.006m。手順3: mmに換算すると 0.006m = 6mm。誤答の考え方: 60mmは10^-5の指数処理を誤った桁違い、0.6mmは逆方向の桁違い、12mmは温度変化を100℃と取り違えたミス、1.2mmは膨張率の係数1.2だけを見て計算したミスである。指数と単位換算（m→mmは×1,000）を丁寧に行うこと。","id":"N-C17","question":"長さ10mの金属棒を50℃温度上昇させた。長さの伸びは何mmか。ただし、この金属の線膨張率（設定値）は1.2×10^-5/℃とする。","source":"線膨張: ΔL = L × α × ΔT。線膨張率は問題文の設定値を使用。","subject":"物理化学","topic_tags":["熱膨張","線膨張"]},{"answer":5,"choices":["1mol","2mol","3mol","6mol","4mol"],"explanation":"手順1: 反応式の係数比を確認する。メタン1molに対して酸素は2mol必要（係数比 1:2）。手順2: メタンが2molなら、必要な酸素は 2 × 2 = 4mol。誤答の考え方: 2molはメタンのmol数をそのまま答えたミス（係数2を掛け忘れ）、6molは生成物の係数などと混同したミス、1molや3molは係数比の取り違えである。反応式の係数比がそのままmol比になることが要点である。","id":"N-C18","question":"メタン CH4 を完全燃焼させると CH4 + 2O2 → CO2 + 2H2O の反応が起こる。メタン2molを完全燃焼させるのに必要な酸素は何molか。","source":"メタンの完全燃焼: CH4 + 2O2 → CO2 + 2H2O。反応式の係数比 = 物質量（mol）の比。","subject":"物理化学","topic_tags":["燃焼反応式","メタン","酸素量"]},{"answer":3,"choices":["10L","30L","50L","40L","25L"],"explanation":"手順1: 反応式の係数比を確認する。プロパン1に対して酸素は5（係数比 1:5）。手順2: 同じ温度・圧力では気体の体積比はmol比（=係数比）と等しくなるので、必要な酸素は 10 × 5 = 50L。誤答の考え方: 30Lは二酸化炭素の係数3と取り違えたミス（10×3）、40Lは水の係数4と取り違えたミス（10×4）、25Lは酸素の係数を2.5と半分に取り違えたミス、10Lは係数を無視したミスである。酸素の係数5を使うこと。","id":"N-C19","question":"プロパン C3H8 の完全燃焼は C3H8 + 5O2 → 3CO2 + 4H2O である。同じ温度・圧力のもとでプロパン10Lを完全燃焼させるのに必要な酸素は何Lか。","source":"プロパンの完全燃焼: C3H8 + 5O2 → 3CO2 + 4H2O。同温・同圧では気体の体積比 = 係数比（アボガドロの法則）。","subject":"物理化学","topic_tags":["燃焼反応式","プロパン","酸素量"]},{"answer":2,"choices":["縦0.6m以上、横0.3m以上でなければならない","縦0.3m以上、横0.6m以上でなければならない","縦0.3m以上、横0.3m以上でなければならない","縦0.6m以上、横0.6m以上でなければならない","縦0.2m以上、横0.6m以上でなければならない"],"explanation":"1：誤り。縦と横の数値を入れ替えたものである。確定値は縦0.3m・横0.6mである。2：正しい。施設標識は0.3m×0.6m以上とされる。3：誤り。横は0.6m以上が必要であり、0.3mでは不足する。4：誤り。縦は0.3m以上で足り、0.6m以上は確定値ではない。5：誤り。縦は0.3m以上が必要であり、0.2mでは不足する。","id":"N-L01","question":"製造所等に設ける施設標識の寸法について、正しいものはどれか。","source":"消防法・危険物の規制に関する政令・規則（標識・掲示板の基準）／確定値：施設標識0.3m×0.6m以上","subject":"法令","topic_tags":["標識・掲示板","施設標識","寸法"]},{"answer":4,"choices":["「火気厳禁」は赤地に白文字である","「禁水」は青地に白文字である","施設標識は白地に黒文字である","「禁水」は赤地に白文字である","掲示板は白地に黒文字である"],"explanation":"1：正しい。「火気厳禁」は赤地に白文字が確定値である。2：正しい。「禁水」は青地に白文字が確定値である。3：正しい。施設標識は白地に黒文字が確定値である。4：誤り。赤地に白文字は「火気厳禁」の組合せであり、「禁水」は青地に白文字である。地色・文字色をすり替えた誤りである。5：正しい。掲示板も白地に黒文字が確定値である。","id":"N-L02","question":"標識・掲示板の地色と文字色の組合せについて、誤っているものはどれか。","source":"消防法・危険物の規制に関する政令・規則（標識・掲示板の基準）／確定値：火気厳禁＝赤地白文字、禁水＝青地白文字、施設標識・掲示板＝白地黒文字","subject":"法令","topic_tags":["標識・掲示板","地色・文字色","火気厳禁","禁水"]},{"answer":1,"choices":["一辺0.3m以上0.4m以下の正方形で、黒地に黄色の「危」の文字（反射性）を、車両の前後に設置する","一辺0.3m以上0.4m以下の正方形で、白地に黒色の「危」の文字を、車両の側面に設置する","縦0.3m以上、横0.6m以上で、黒地に黄色の「危」の文字を、車両の前後に設置する","一辺0.6m以上の正方形で、赤地に白色の「危」の文字を、車両の前後に設置する","一辺0.3m以上0.4m以下の正方形で、青地に白色の「危」の文字を、車両の前後に設置する"],"explanation":"1：正しい。移動タンク貯蔵所の標識は一辺0.3〜0.4mの正方形、黒地に黄色（反射性）の「危」、車両の前後に設置が確定値である。2：誤り。地色・文字色が白地に黒文字へすり替えられ、設置場所も側面ではない。前後である。3：誤り。0.3m×0.6mは施設標識の寸法であり、移動タンクの標識は正方形である。4：誤り。一辺の上限は0.4mであり、地色・文字色も赤地に白文字ではない。5：誤り。青地に白文字は「禁水」の組合せであり、移動タンク標識の色ではない。","id":"N-L03","question":"移動タンク貯蔵所（移動貯蔵タンク）の標識について、正しいものはどれか。","source":"消防法・危険物の規制に関する政令・規則（移動タンク貯蔵所の標識）／確定値：一辺0.3〜0.4m正方形・黒地に黄色（反射）の「危」・車両の前後","subject":"法令","topic_tags":["標識・掲示板","移動タンク貯蔵所","危標識"]},{"answer":5,"choices":["掲示板は赤地に白文字でなければならない","掲示板は青地に白文字でなければならない","掲示板は黄赤地に黒文字でなければならない","掲示板は黒地に黄色の文字でなければならない","掲示板は白地に黒文字でなければならない"],"explanation":"1：誤り。赤地に白文字は「火気厳禁」の表示の組合せである。2：誤り。青地に白文字は「禁水」の表示の組合せである。3：誤り。黄赤地に黒文字は「給油中エンジン停止」の表示の組合せである。4：誤り。黒地に黄色は移動タンク貯蔵所の「危」標識の組合せである。5：正しい。掲示板は白地に黒文字が確定値であり、施設標識と同じ組合せである。","id":"N-L04","question":"製造所等に設ける掲示板について、正しいものはどれか。","source":"消防法・危険物の規制に関する政令・規則（標識・掲示板の基準）／確定値：掲示板＝白地に黒文字","subject":"法令","topic_tags":["標識・掲示板","掲示板","地色・文字色"]},{"answer":3,"choices":["地色は黄赤地である","文字色は黒文字である","地色は青地で、文字色は白文字である","給油取扱所等における給油中のエンジン停止を表示するものである","「火気厳禁」の赤地に白文字とは別の組合せである"],"explanation":"1：正しい。「給油中エンジン停止」は黄赤地が確定値である。2：正しい。文字色は黒文字が確定値である。3：誤り。青地に白文字は「禁水」の組合せであり、「給油中エンジン停止」は黄赤地に黒文字である。地色・文字色のすり替えである。4：正しい。表示の趣旨として給油中のエンジン停止を示すものである。5：正しい。「火気厳禁」（赤地に白文字）とは異なる組合せである。","id":"N-L05","question":"「給油中エンジン停止」の表示について、誤っているものはどれか。","source":"消防法・危険物の規制に関する政令・規則（標識・掲示板の基準）／確定値：給油中エンジン停止＝黄赤地に黒文字","subject":"法令","topic_tags":["標識・掲示板","給油中エンジン停止","地色・文字色"]},{"answer":2,"choices":["5m以上","10m以上","20m以上","30m以上","50m以上"],"explanation":"1：誤り。5mは確定値ではない。2：正しい。住居に対しては10m以上が確定値である。3：誤り。20mは確定値ではない。4：誤り。30m以上は学校・病院・劇場等に対する距離であり、住居の値と入れ替えた誤りである。5：誤り。50mは本問の確定値には含まれない。","id":"N-L06","question":"保安距離が必要な製造所等において、住居に対して確保すべき保安距離として、正しいものはどれか。","source":"消防法・危険物の規制に関する政令（保安距離）／確定値：住居10m以上","subject":"法令","topic_tags":["保安距離","住居"]},{"answer":4,"choices":["学校に対しては30m以上である","病院に対しては30m以上である","劇場等に対しては30m以上である","学校に対しては10m以上で足りる","住居に対する10m以上とは異なる距離が定められている"],"explanation":"1：正しい。学校は30m以上の対象である。2：正しい。病院は30m以上の対象である。3：正しい。劇場等は30m以上の対象である。4：誤り。10m以上は住居に対する距離であり、学校に対しては30m以上が必要である。数字の入れ替えである。5：正しい。住居10m以上と学校・病院・劇場等30m以上は区別される。","id":"N-L07","question":"保安距離が必要な製造所等において、学校・病院・劇場等に対して確保すべき保安距離について、誤っているものはどれか。","source":"消防法・危険物の規制に関する政令（保安距離）／確定値：学校・病院・劇場等30m以上、住居10m以上","subject":"法令","topic_tags":["保安距離","学校・病院・劇場"]},{"answer":1,"choices":["製造所・屋内貯蔵所・屋外タンク貯蔵所・屋外貯蔵所・一般取扱所","製造所・屋内貯蔵所・屋外タンク貯蔵所・屋外貯蔵所・移動タンク貯蔵所","製造所・屋内貯蔵所・給油取扱所・屋外貯蔵所・一般取扱所","製造所・屋内貯蔵所・屋外タンク貯蔵所・販売取扱所・一般取扱所","屋内貯蔵所・屋外タンク貯蔵所・屋外貯蔵所・一般取扱所・移送取扱所"],"explanation":"1：正しい。保安距離が必要な施設は製造所・屋内貯蔵所・屋外タンク貯蔵所・屋外貯蔵所・一般取扱所の5つが確定値である。2：誤り。移動タンク貯蔵所はこの5つに含まれず、一般取扱所が抜けている。3：誤り。給油取扱所はこの5つに含まれず、屋外タンク貯蔵所が抜けている。4：誤り。販売取扱所はこの5つに含まれず、屋外貯蔵所が抜けている。5：誤り。移送取扱所はこの5つに含まれず、製造所が抜けている。","id":"N-L08","question":"保安距離を確保しなければならない施設の組合せとして、正しいものはどれか。","source":"消防法・危険物の規制に関する政令（保安距離）／確定値：必要な施設は製造所・屋内貯蔵所・屋外タンク貯蔵所・屋外貯蔵所・一般取扱所の5つ","subject":"法令","topic_tags":["保安距離","対象施設"]},{"answer":3,"choices":["免状を保有する者全員が、従事の有無にかかわらず対象である","取扱作業に従事していない取扱者も、免状取得日から1年以内に受講しなければならない","取扱作業に従事する危険物取扱者が対象であり、従事した日から1年以内に受講しなければならない","丙種取扱者だけが対象であり、従事した日から3年以内に受講すればよい","保安監督者だけが対象であり、選任された日から1年以内に受講しなければならない"],"explanation":"1：誤り。対象は免状保有者全員ではなく、取扱作業に従事する取扱者である。2：誤り。従事していない者は対象ではなく、起算点も免状取得日ではない。3：正しい。保安講習は取扱作業に従事する取扱者が対象で、従事した日から1年以内に受講するのが確定値である。4：誤り。対象を丙種だけに限るものではなく、期限も従事日から1年以内である。5：誤り。対象は保安監督者だけではなく、取扱作業に従事する取扱者である。","id":"N-L09","question":"危険物保安講習について、正しいものはどれか。","source":"消防法13条の23（保安講習）／確定値：取扱作業に従事する取扱者が対象、従事した日から1年以内に受講","subject":"法令","topic_tags":["保安講習","受講対象","起算点"]},{"answer":4,"choices":["2028年6月30日","2029年3月31日","2030年6月30日","2031年3月31日","2030年3月31日"],"explanation":"1：誤り。初回講習の「従事した日から1年以内」の考え方を再受講に当てはめたものである。再受講は受講日以後の最初の4月1日から3年以内ごとである。2：誤り。期限の年がずれている。3：誤り。再受講の起算点は受講した月日そのものではなく、受講日以後の最初の4月1日である。起算点をずらした誤りである。4：正しい。2027年6月受講の場合、受講日以後の最初の4月1日は2028年4月1日であり、そこから3年以内の期限は2031年3月31日となる。5：誤り。起算点を2027年4月1日（受講した年の4月1日）と取り違えた場合の日付である。最初の4月1日は受講日以後、すなわち2028年4月1日である。","id":"N-L10","question":"危険物取扱者が2027年6月に保安講習を受講した。この者が次に保安講習を受講すべき期限として、正しいものはどれか。","source":"消防法13条の23（保安講習）／確定値：以後は受講日以後の最初の4月1日から3年以内ごとに受講。本問は2027年6月受講→最初の4月1日2028年4月1日→期限2031年3月31日（フェーズ2コーディネーター検算で修正済み）","subject":"法令","topic_tags":["保安講習","起算点","日付計算"],"revised":"数値修正: 正解を2030年3月31日から2031年3月31日へ訂正（起算点の検算結果に基づく）"},{"answer":2,"choices":["起算点は2028年2月の受講日で、期限は2031年2月末日である","起算点は受講日以後の最初の4月1日である2028年4月1日で、期限は2031年3月31日である","起算点は2027年4月1日で、期限は2030年3月31日である","起算点は2029年4月1日で、期限は2032年3月31日である","起算点は従事開始日で、期限は従事開始日から3年後の月末である"],"explanation":"1：誤り。再受講の起算点は受講日そのものではなく、受講日以後の最初の4月1日である。2：正しい。2028年2月受講の場合、受講日以後の最初の4月1日は2028年4月1日であり、そこから3年以内の期限は2031年3月31日となる。3：誤り。起算点を受講日より前の4月1日にずらしたものである。4：誤り。最初の4月1日は2029年ではなく2028年である。起算点を1年遅らせた誤りである。5：誤り。従事開始日は初回受講（従事日から1年以内）に関わる起算であり、再受講の起算ではない。","id":"N-L11","question":"危険物取扱者が2028年2月に保安講習を受講した。この者の再受講の起算と期限について、正しいものはどれか。","source":"消防法13条の23（保安講習）／確定値：以後は受講日以後の最初の4月1日から3年以内ごとに受講","subject":"法令","topic_tags":["保安講習","起算点","日付計算"]},{"answer":4,"choices":["対象は屋内タンク貯蔵所のうち容量1,000kL以上のタンクで、原則5年ごとである","対象はすべての屋外タンク貯蔵所で、原則1年ごとである","対象は移動タンク貯蔵所で、原則8年ごとである","対象は屋外タンク貯蔵所のうち容量10,000kL以上のタンクで、原則8年ごとである","対象は屋外タンク貯蔵所のうち容量10,000kL以上のタンクで、原則3年ごとである"],"explanation":"1：誤り。施設も容量も周期も確定値と異なる。2：誤り。対象はすべての屋外タンクではなく容量10,000kL以上に限られ、周期も1年ではない。1年は定期点検の周期との混同である。3：誤り。移動タンク貯蔵所は定期保安検査の対象施設ではない。4：正しい。定期保安検査は屋外タンク貯蔵所のうち容量10,000kL以上のタンクが対象で、原則8年ごとが確定値である。5：誤り。容量は正しいが、3年は定期点検記録の原則保存期間などとの混同であり、周期は原則8年である。","id":"N-L12","question":"定期保安検査について、正しいものはどれか。","source":"消防法・危険物の規制に関する政令（定期保安検査）／確定値：屋外タンク貯蔵所・容量10,000kL以上・原則8年ごと","subject":"法令","topic_tags":["定期保安検査","屋外タンク貯蔵所"]},{"answer":1,"choices":["定期点検の記録は、例外なくすべて3年保存である","定期点検の対象施設は1年に1回以上点検を行う","定期点検の記録保存は原則3年である","移動貯蔵タンクの漏れ点検記録は10年保存である","屋外タンクの内部点検記録は26年保存である"],"explanation":"1：誤り。原則は3年だが例外があり、移動貯蔵タンクの漏れ点検記録は10年、屋外タンク内部点検記録は26年である。「例外なくすべて」とした点が誤りである。2：正しい。定期点検は対象施設で1年に1回以上が確定値である。3：正しい。記録保存は原則3年が確定値である。4：正しい。移動貯蔵タンクの漏れ点検記録10年は例外として確定値である。5：正しい。屋外タンク内部点検記録26年は例外として確定値である。","id":"N-L13","question":"定期点検とその記録の保存について、誤っているものはどれか。","source":"消防法・危険物の規制に関する規則（定期点検）／確定値：1年に1回以上、記録保存原則3年、例外は移動貯蔵タンク漏れ点検記録10年・屋外タンク内部点検記録26年","subject":"法令","topic_tags":["定期点検","記録保存"]},{"answer":3,"choices":["品名・数量・倍数の変更届は、変更後10日以内に提出する","品名・数量・倍数の変更届は、遅滞なく提出すればよい","品名・数量・倍数の変更届は、変更日の10日前までに提出する","仮貯蔵・仮取扱いは、事後10日以内に届け出れば承認は不要である","保安監督者の選任届出は、選任日の10日前までに提出する"],"explanation":"1：誤り。変更後10日以内ではなく、変更日の10日前までである。起算の向きを逆にした誤りである。2：誤り。「遅滞なく」は保安監督者の選任・解任届出、地位承継、用途廃止、免状の記載事項書換えなどに用いられる区分であり、品名・数量・倍数変更には用いない。3：正しい。品名・数量・倍数の変更届は変更日の10日前までが確定値である。4：誤り。仮貯蔵・仮取扱いは消防長等の承認を受けて行い、期間は10日以内である。事後届出で済むものではない。5：誤り。保安監督者の選任・解任届出は遅滞なくであり、10日前までではない。","id":"N-L14","question":"届出等の期限について、正しいものはどれか。","source":"消防法11条の4ほか（届出期限）／確定値：品名・数量・倍数変更＝変更日の10日前まで、仮貯蔵・仮取扱い＝承認を受けて10日以内、保安監督者選任・解任等＝遅滞なく","subject":"法令","topic_tags":["届出","品名・数量・倍数変更","届出期限"]},{"answer":5,"choices":["地位承継の届出は変更日の10日前まで、用途廃止の届出は10日以内である","免状の記載事項の書換えは10日以内、保安監督者の解任届出は10日前までである","亡失した免状を発見したときは遅滞なく、再交付を受けた都道府県知事へ提出する","用途廃止の届出は10日前まで、地位承継の届出は10日以内である","保安監督者の選任・解任届出、地位承継、用途廃止、免状の記載事項書換えはいずれも遅滞なく行い、亡失した免状を発見したときは10日以内に再交付を受けた都道府県知事へ提出する"],"explanation":"1：誤り。地位承継も用途廃止も「遅滞なく」の区分であり、10日前・10日以内ではない。2：誤り。記載事項書換えも解任届出も「遅滞なく」の区分である。3：誤り。亡失免状を発見したときの提出は「遅滞なく」ではなく「10日以内」であり、提出先は再交付を受けた都道府県知事である。期限の区分を入れ替えた誤りである。4：誤り。用途廃止も地位承継も「遅滞なく」の区分である。5：正しい。保安監督者の選任・解任届出、地位承継、用途廃止、免状の記載事項書換えは遅滞なく、亡失免状発見時の提出は10日以内に再交付を受けた都道府県知事へ、が確定値の束ねである。なお免状の写真書換えは10年ごとであり、記載事項書換え（遅滞なく）と混同しないこと。","id":"N-L15","question":"届出等の期限の組合せについて、正しいものはどれか。","source":"消防法・危険物の規制に関する規則（各種届出・免状）／確定値：選任・解任・地位承継・用途廃止・記載事項書換え＝遅滞なく、亡失免状発見＝10日以内に再交付知事へ提出、写真書換え＝10年ごと","subject":"法令","topic_tags":["届出","遅滞なく","免状","届出期限"]},{"answer":3,"choices":["アとイ","アとオ","アとイとオ","イとウとエ","ア〜オのすべて"],"explanation":"ア：正しい。第4類の蒸気は一般に空気より重い。イ：正しい。液比重は1未満のものが多い。ウ：誤り。「すべて」は誤りで、二硫化炭素のように水より重い例外がある。エ：誤り。「すべて」は誤りで、アセトンのように水溶性の例外がある。オ：正しい。二硫化炭素は水より重い。したがって正しい組合せはアとイとオであり、選択肢3が正解である。他の選択肢は、誤ったウ・エを含むか、正しい記述を取りこぼしているため誤りである。","id":"N-X01","question":"第4類危険物の共通性質について、次のア〜オのうち、正しい記述だけの組合せはどれか。ア 第4類の蒸気は、一般に空気より重い。イ 第4類の液体は、液比重が1未満のものが多い。ウ 第4類の液体は、すべて水より軽い。エ 第4類の液体は、すべて水に溶けない。オ 二硫化炭素は水より重い液体である。","source":"第4類の共通性質（確定した性質：蒸気は空気より重い、液比重1未満が多い、例外として二硫化炭素は水より重い・アセトンは水溶性）","subject":"性質消火","topic_tags":["第4類共通性質","二硫化炭素","アセトン","組合せ問題"]},{"answer":1,"choices":["アとウ","アとイとウ","ウとエ","アとウとオ","イとウとエ"],"explanation":"ア：正しい。水噴霧は油火災に用いることができる。イ：誤り。棒状の水は油火災には適さず、油を飛散・拡大させるおそれがある。ウ：正しい。水溶性液体には耐アルコール泡を用いる。エ：誤り。水溶性液体では通常の泡は壊れやすく、耐アルコール泡が必要である。同等ではない。オ：誤り。棒状の水は油を飛散させるおそれがあり、ガソリン火災に適していない。したがって正しい組合せはアとウであり、選択肢1が正解である。","id":"N-X02","question":"第4類危険物の火災に対する消火の適否について、次のア〜オのうち、正しい記述だけの組合せはどれか。ア 水噴霧による消火は、油火災に用いることができる。イ 油面に棒状の水を強く当てる消火は適している。ウ 水溶性液体の火災には、耐アルコール泡を用いる。エ 水溶性液体の火災には、通常の泡で耐アルコール泡と同等に消火できる。オ 棒状の水は油を飛散させるおそれがないので、ガソリン火災に適している。","source":"消火の適否（確定した性質：水噴霧は可・棒状の水は不可・水溶性液体には耐アルコール泡）","subject":"性質消火","topic_tags":["消火適否","水噴霧","耐アルコール泡","組合せ問題"]},{"answer":4,"choices":["アのみ","アとイ","イとエ","アとイとエ","ア〜オのすべて"],"explanation":"ア：正しい。特殊引火物は50Lである。イ：正しい。ガソリンは第1石油類・非水溶性で200Lである。ウ：誤り。灯油は第2石油類・非水溶性で1,000Lであり、200Lではない。エ：正しい。アセトンは水溶性第1石油類で400Lである。オ：誤り。軽油は第2石油類・非水溶性で1,000Lであり、400Lではない。したがって正しい組合せはアとイとエであり、選択肢4が正解である。","id":"N-X03","question":"指定数量について、次のア〜オのうち、正しい記述だけの組合せはどれか。ア 特殊引火物の指定数量は50Lである。イ ガソリンの指定数量は200Lである。ウ 灯油の指定数量は200Lである。エ アセトンの指定数量は400Lである。オ 軽油の指定数量は400Lである。","source":"消防法別表（指定数量）／特殊引火物50L、ガソリン200L、アセトン400L、灯油・軽油1,000L","subject":"性質消火","topic_tags":["指定数量","組合せ問題"]},{"answer":2,"choices":["アとイ","アとイとエ","アとウとエ","イとエとオ","ア〜オのすべて"],"explanation":"ア：正しい。火気を避けることは基本的な基準である。イ：正しい。第4類の蒸気は空気より重く、低所に滞留しやすい。ウ：誤り。通常の電気スイッチの操作による火花が着火源になるおそれがある。エ：正しい。漏えい時は拡大防止の措置をとる。オ：誤り。静電気対策は接地して電荷を逃がすことであり、絶縁は逆である。したがって正しい組合せはアとイとエであり、選択肢2が正解である。","id":"N-X04","question":"第4類危険物の貯蔵・取扱いについて、次のア〜オのうち、正しい記述だけの組合せはどれか。ア 貯蔵・取扱いにあたっては、火気を避ける。イ ガソリンの蒸気は空気より重く低所に滞留しやすいので、低所の火源にも注意する。ウ 蒸気が滞留している場所では、通常の電気スイッチの操作をしても火花のおそれはない。エ 危険物が漏えいしたときは、その拡大を防ぐ措置をとる。オ 金属容器は地面から絶縁し、静電気を逃がさないようにする方が安全である。","source":"貯蔵・取扱いの基準および静電気対策（確定した性質：蒸気は空気より重い、接地が正・絶縁は誤）","subject":"法令","topic_tags":["貯蔵・取扱い基準","静電気","組合せ問題"]},{"answer":5,"choices":["アのみ","アとイ","ウとエ","アとイとウ","アとウ"],"explanation":"ア：正しい。接地により電荷を逃がすことが静電気対策になる。イ：誤り。絶縁すると電荷が蓄積しやすく、対策の逆である。ウ：正しい。流速の管理は流動帯電を抑える対策である。エ：誤り。飛散させる注入は帯電を増やし、対策の逆である。オ：誤り。絶縁性容器への高速注入は帯電・蓄積を招き、対策の逆である。したがって正しい組合せはアとウであり、選択肢5が正解である。","id":"N-X05","question":"静電気の発生・蓄積を抑える対策について、次のア〜オのうち、正しい記述だけの組合せはどれか。ア 金属容器等を接地（アース）する。イ 金属容器を地面から絶縁する。ウ 液体の移送流速を管理し、速くしすぎない。エ 液体を勢いよく飛散させて注入する。オ 絶縁性の容器へ高速で注入する。","source":"静電気対策（確定した性質：接地が正、絶縁は誤、流速管理が対策）","subject":"物理化学","topic_tags":["静電気対策","接地","組合せ問題"]},{"answer":3,"choices":["アとイ","アとウとエ","アとイとウ","イとウとオ","ア〜オのすべて"],"explanation":"ア：正しい。アセトンは水溶性で第1石油類である（確定値）。イ：正しい。エタノールはアルコール類である。ウ：正しい。二硫化炭素は特殊引火物である。エ：誤り。ガソリンは第1石油類であり、第2石油類ではない。オ：誤り。灯油は第2石油類であり、第1石油類ではない。したがって正しい組合せはアとイとウであり、選択肢3が正解である。","id":"N-X06","question":"品名区分について、次のア〜オのうち、正しい記述だけの組合せはどれか。ア アセトンは第1石油類で、水溶性である。イ エタノールはアルコール類に区分される。ウ 二硫化炭素は特殊引火物に区分される。エ ガソリンは第2石油類に区分される。オ 灯油は第1石油類に区分される。","source":"品名区分の定義（確定値：アセトンは水溶性で第1石油類、エタノールはアルコール類、二硫化炭素は特殊引火物、ガソリンは第1石油類、灯油は第2石油類）","subject":"性質消火","topic_tags":["品名区分","石油類分類","組合せ問題"]},{"answer":1,"choices":["アとイとウ","アとイとエ","アとウとオ","イとウとエ","ア〜オのすべて"],"explanation":"ア：正しい。ガソリンの引火点は-40℃以下である（確定値）。イ：正しい。ガソリンの発火点は約300℃である（確定値）。引火点と発火点を混同しないこと。ウ：正しい。灯油の引火点は40℃以上である（確定値）。エ：誤り。軽油の引火点は45℃以上であり、-40℃以下はガソリンの引火点との入れ替えである。オ：誤り。二硫化炭素の発火点は約90℃であり、約300℃はガソリンの発火点との入れ替えである。したがって正しい組合せはアとイとウであり、選択肢1が正解である。","id":"N-X07","question":"引火点・発火点の数値について、次のア〜オのうち、正しい記述だけの組合せはどれか。ア ガソリンの引火点は-40℃以下である。イ ガソリンの発火点は約300℃である。ウ 灯油の引火点は40℃以上である。エ 軽油の引火点は-40℃以下である。オ 二硫化炭素の発火点は約300℃である。","source":"物性値（確定値：ガソリン引火点-40℃以下・発火点約300℃、灯油引火点40℃以上、軽油引火点45℃以上、二硫化炭素発火点約90℃）","subject":"物理化学","topic_tags":["引火点","発火点","物性値","組合せ問題"]},{"answer":4,"choices":["アとイ","アとウ","イとエとオ","アとイとエ","ア〜オのすべて"],"explanation":"ア：正しい。二硫化炭素の液比重は1.26で水より重い（確定値）。多くの第4類が1未満であることの例外である。イ：正しい。二硫化炭素の発火点は約90℃である（確定値）。ウ：誤り。アセトンは水溶性であり、非水溶性ではない。エ：正しい。アセトンは水溶性で第1石油類である（確定値）。オ：誤り。「例外なくすべて」は誤りで、二硫化炭素は水より重い。したがって正しい組合せはアとイとエであり、選択肢4が正解である。","id":"N-X08","question":"第4類における例外的な性質について、次のア〜オのうち、正しい記述だけの組合せはどれか。ア 二硫化炭素の液比重は1.26で、水より重い。イ 二硫化炭素の発火点は約90℃である。ウ アセトンは水に溶けない非水溶性の液体である。エ アセトンは水溶性で、第1石油類である。オ 第4類の液体は例外なくすべて水より軽い。","source":"物性値・例外（確定値：二硫化炭素は液比重1.26で水より重く発火点約90℃、アセトンは水溶性で第1石油類）","subject":"性質消火","topic_tags":["二硫化炭素","アセトン","例外","組合せ問題"]},{"answer":2,"choices":["アとイ","アとイとウ","アとウとエ","イとウとオ","ア〜オのすべて"],"explanation":"ア：正しい。施設標識は0.3m×0.6m以上である。イ：正しい。「火気厳禁」は赤地に白文字である。ウ：正しい。「禁水」は青地に白文字である。エ：誤り。「給油中エンジン停止」は黄赤地に黒文字であり、青地に白文字は「禁水」とのすり替えである。オ：誤り。移動タンク貯蔵所の標識は黒地に黄色の「危」であり、白地に黒文字は施設標識・掲示板とのすり替えである。したがって正しい組合せはアとイとウであり、選択肢2が正解である。","id":"N-X09","question":"標識・掲示板について、次のア〜オのうち、正しい記述だけの組合せはどれか。ア 施設標識は0.3m×0.6m以上である。イ 「火気厳禁」は赤地に白文字である。ウ 「禁水」は青地に白文字である。エ 「給油中エンジン停止」は青地に白文字である。オ 移動タンク貯蔵所の標識は白地に黒文字の「危」である。","source":"標識・掲示板の基準（確定値：施設標識0.3m×0.6m以上・白地黒文字、火気厳禁＝赤地白文字、禁水＝青地白文字、給油中エンジン停止＝黄赤地黒文字、移動タンク＝黒地に黄色の「危」）","subject":"法令","topic_tags":["標識・掲示板","地色・文字色","組合せ問題"]},{"answer":5,"choices":["アとウ","アとイとウ","ウとオ","アとエとオ","アとウとオ"],"explanation":"ア：正しい。保安監督者は甲種又は取り扱う類の乙種＋6か月以上の実務経験が確定値である。イ：誤り。丙種では保安監督者になれない（丙種不可が確定値）。ウ：正しい。保安講習は取扱作業に従事する取扱者が対象である。エ：誤り。免状を保有するだけの者全員は対象ではなく、従事する取扱者が対象である。オ：正しい。免状の写真書換えは10年ごとが確定値である。したがって正しい組合せはアとウとオであり、選択肢5が正解である。","id":"N-X10","question":"保安監督者・保安講習・免状について、次のア〜オのうち、正しい記述だけの組合せはどれか。ア 保安監督者は、甲種又は取り扱う類の乙種の免状を有し、6か月以上の実務経験を有する者から選任する。イ 丙種取扱者でも、6か月以上の実務経験があれば保安監督者になれる。ウ 保安講習は、取扱作業に従事する危険物取扱者が対象である。エ 保安講習は、免状を保有する者全員が従事の有無にかかわらず対象である。オ 免状の写真の書換えは10年ごとである。","source":"保安監督者・保安講習・免状（確定値：監督者は甲種又は該当乙種＋実務6か月以上・丙種不可、講習は従事する取扱者が対象、写真書換え10年ごと）","subject":"法令","topic_tags":["保安監督者","保安講習","免状","組合せ問題"]}];
+const SUBJECTS = ["法令","物理化学","性質消火"];
+const SUBJ_CLASS = {"法令":"law","物理化学":"phys","性質消火":"prop"};
+const PASS_LINE = {"法令":9,"物理化学":6,"性質消火":6};
+const MOCK_COUNT = {"法令":15,"物理化学":10,"性質消火":10};
+const EXAM_DATE = new Date("2027-03-06T00:00:00+09:00");
+const byId = {}; QUESTIONS.forEach(q=>byId[q.id]=q);
+
+/* ---------- 保存 ---------- */
+const LS_KEY = "otsu4drill.v1";
+function loadStore(){
+  try{ const s = JSON.parse(localStorage.getItem(LS_KEY)); if(s && s.att) return s; }catch(e){}
+  return {att:{}, bm:[], mocks:[], calc:{c:0,w:0}};
+}
+let store = loadStore();
+function saveStore(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(store)); }catch(e){} }
+function recordAttempt(qid, correct){
+  const a = store.att[qid] || {c:0,w:0,last:null};
+  if(correct){ a.c++; a.last="c"; } else { a.w++; a.last="w"; }
+  store.att[qid] = a; saveStore();
+}
+function isBookmarked(qid){ return store.bm.indexOf(qid)>=0; }
+function toggleBookmark(qid){
+  const i = store.bm.indexOf(qid);
+  if(i>=0) store.bm.splice(i,1); else store.bm.push(qid);
+  saveStore();
+}
+
+/* ---------- ユーティリティ ---------- */
+function shuffle(arr){ const a = arr.slice(); for(let i=a.length-1;i>0;i--){ const j = Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+function subjectStats(subj){
+  let qs = QUESTIONS.filter(q=>q.subject===subj), c=0, w=0;
+  qs.forEach(q=>{ const a = store.att[q.id]; if(a){ c+=a.c; w+=a.w; } });
+  const done = qs.filter(q=>store.att[q.id]).length;
+  return {total:qs.length, done:done, c:c, w:w, acc:(c+w)? Math.round(c/(c+w)*100) : null};
+}
+function show(view){
+  document.querySelectorAll(".view").forEach(v=>v.classList.remove("active"));
+  document.getElementById("view-"+view).classList.add("active");
+  document.querySelectorAll("nav.tabbar button").forEach(b=>b.classList.toggle("on", b.dataset.go===view));
+  window.scrollTo(0,0);
+  if(view==="home") renderHome();
+  if(view==="drill") syncDrillUI();
+  if(view==="records") renderRecords();
+  if(view==="calc") renderCalcStat();
+}
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click", ()=>show(b.dataset.go)));
+
+/* ---------- ホーム ---------- */
+function renderHome(){
+  const days = Math.ceil((EXAM_DATE - new Date())/86400000);
+  document.getElementById("cd-days").textContent = days>=0 ? days : 0;
+  let html = "", tc=0, tw=0, tdone=0;
+  SUBJECTS.forEach(s=>{
+    const st = subjectStats(s); tc+=st.c; tw+=st.w;
+    if(st.acc!==null) tdone++;
+    const acc = st.acc===null?0:st.acc;
+    const under = st.acc!==null && st.acc<60;
+    html += '<div class="bar-row"><div class="bar-head"><span class="nm">'+s+'</span><span>'+
+      (st.acc===null ? "未演習" : "正答率 "+st.acc+"%")+'（'+st.done+'/'+st.total+'問）</span></div>'+
+      '<div class="bar"><div class="fill '+SUBJ_CLASS[s]+(under?' under':'')+'" style="width:'+acc+'%"></div>'+
+      '<div class="tick"><span>60%</span></div></div></div>';
+  });
+  document.getElementById("home-subjects").innerHTML = html;
+  const attempted = Object.keys(store.att).length;
+  document.getElementById("home-total").textContent = attempted + " / " + QUESTIONS.length + " 問";
+  document.getElementById("home-acc").textContent = (tc+tw)? Math.round(tc/(tc+tw)*100)+"%（"+tc+"/"+(tc+tw)+"）" : "—";
+}
+
+/* ---------- ドリル設定 ---------- */
+const drillSel = {subject:"all", topic:"all", mode:"normal", count:10};
+function chipGroup(id, key, storeObj, cb){
+  const el = document.getElementById(id);
+  el.querySelectorAll(".chip").forEach(ch=>ch.addEventListener("click", ()=>{
+    el.querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+    ch.classList.add("on"); storeObj[key] = ch.dataset.v; if(cb) cb();
+  }));
+}
+function setChip(id, val){
+  const el = document.getElementById(id);
+  el.querySelectorAll(".chip").forEach(c=>c.classList.toggle("on", c.dataset.v===String(val)));
+}
+chipGroup("drill-subject","subject",drillSel, syncDrillUI);
+chipGroup("drill-mode","mode",drillSel, syncDrillUI);
+chipGroup("drill-count","count",drillSel, null);
+document.getElementById("drill-count").querySelectorAll(".chip").forEach(ch=>ch.addEventListener("click", ()=>{ drillSel.count = parseInt(ch.dataset.v,10); }));
+document.getElementById("drill-topic").addEventListener("change", e=>{ drillSel.topic = e.target.value; updateMatchCount(); });
+
+function drillPool(){
+  let qs = QUESTIONS.slice();
+  if(drillSel.subject!=="all") qs = qs.filter(q=>q.subject===drillSel.subject);
+  if(drillSel.topic!=="all") qs = qs.filter(q=>q.topic_tags.indexOf(drillSel.topic)>=0);
+  if(drillSel.mode==="wrong") qs = qs.filter(q=>{ const a=store.att[q.id]; return a && a.last==="w"; });
+  if(drillSel.mode==="new") qs = qs.filter(q=>!store.att[q.id]);
+  if(drillSel.mode==="bookmark") qs = qs.filter(q=>isBookmarked(q.id));
+  return qs;
+}
+function syncDrillUI(){
+  // 論点セレクトを科目に合わせて再構築
+  let qs = QUESTIONS.slice();
+  if(drillSel.subject!=="all") qs = qs.filter(q=>q.subject===drillSel.subject);
+  const tags = {};
+  qs.forEach(q=>q.topic_tags.forEach(t=>{ tags[t]=(tags[t]||0)+1; }));
+  const sel = document.getElementById("drill-topic");
+  const cur = drillSel.topic;
+  sel.innerHTML = '<option value="all">すべての論点</option>' +
+    Object.keys(tags).sort((a,b)=>tags[b]-tags[a]).map(t=>'<option value="'+esc(t)+'">'+esc(t)+'（'+tags[t]+'）</option>').join("");
+  if(cur!=="all" && tags[cur]){ sel.value = cur; } else { drillSel.topic = "all"; sel.value = "all"; }
+  updateMatchCount();
+}
+function updateMatchCount(){
+  const n = drillPool().length;
+  document.getElementById("drill-match").textContent = "対象：" + n + " 問" + (n===0 ? "（条件に合う問題がありません）" : "");
+  document.getElementById("drill-start").disabled = n===0;
+}
+document.getElementById("drill-start").addEventListener("click", ()=>{
+  let pool = shuffle(drillPool());
+  if(drillSel.count>0) pool = pool.slice(0, drillSel.count);
+  if(pool.length) startSession("drill", pool, "ドリル");
+});
+document.querySelectorAll("[data-drill-topic]").forEach(b=>b.addEventListener("click", ()=>{
+  drillSel.subject = "all"; drillSel.topic = b.dataset.drillTopic; drillSel.mode = "normal"; drillSel.count = 10;
+  setChip("drill-subject","all"); setChip("drill-mode","normal"); setChip("drill-count","10");
+  show("drill");
+}));
+
+/* ---------- セッション ---------- */
+let S = null; // {kind, list, idx, answers:{}, locked:{}, timerInt, remain}
+function startSession(kind, list, title){
+  stopTimer();
+  S = {kind:kind, list:list, idx:0, answers:{}, locked:{}, remain: 2*60*60};
+  document.getElementById("sess-title").textContent = title;
+  document.getElementById("sess-timer").style.display = kind==="mock" ? "" : "none";
+  document.getElementById("sess-finish").style.display = kind==="mock" ? "" : "none";
+  document.getElementById("sess-navgrid").style.display = kind==="mock" ? "" : "none";
+  if(kind==="mock"){ renderNavGrid(); startTimer(); }
+  show("session");
+  renderQuestion();
+}
+function stopTimer(){ if(S && S.timerInt){ clearInterval(S.timerInt); S.timerInt = null; } }
+function startTimer(){
+  const el = document.getElementById("sess-timer");
+  const tick = ()=>{
+    const m = Math.floor(S.remain/60), s = S.remain%60;
+    el.textContent = "残り " + m + ":" + String(s).padStart(2,"0");
+    el.classList.toggle("warn", S.remain<=600);
+    if(S.remain<=0){ finishMock(); return; }
+    S.remain--;
+  };
+  tick(); S.timerInt = setInterval(tick, 1000);
+}
+function renderNavGrid(){
+  const g = document.getElementById("sess-navgrid");
+  g.innerHTML = S.list.map((q,i)=>'<button data-i="'+i+'" class="'+(S.answers[q.id]!=null?"answered":"")+(i===S.idx?" current":"")+'">'+(i+1)+'</button>').join("");
+  g.querySelectorAll("button").forEach(b=>b.addEventListener("click", ()=>{ S.idx = parseInt(b.dataset.i,10); renderQuestion(); }));
+}
+function renderQuestion(){
+  const q = S.list[S.idx];
+  document.getElementById("sess-count").textContent = (S.idx+1) + " / " + S.list.length + " 問";
+  document.getElementById("sess-bar").style.width = ((S.idx)/S.list.length*100) + "%";
+  const meta = document.getElementById("sess-meta");
+  meta.innerHTML = '<span class="tag subj '+SUBJ_CLASS[q.subject]+'">'+q.subject+'</span>' +
+    q.topic_tags.map(t=>'<span class="tag">'+esc(t)+'</span>').join("") +
+    '<button class="bm-btn'+(isBookmarked(q.id)?" on":"")+'" id="sess-bm" title="しおり">'+(isBookmarked(q.id)?"★":"☆")+'</button>';
+  document.getElementById("sess-bm").addEventListener("click", ()=>{ toggleBookmark(q.id); renderQuestion(); });
+  document.getElementById("sess-q").textContent = q.question;
+  const box = document.getElementById("sess-choices");
+  box.innerHTML = "";
+  const myAns = S.answers[q.id];
+  const locked = !!S.locked[q.id];
+  q.choices.forEach((c,i)=>{
+    const b = document.createElement("button");
+    b.className = "choice";
+    b.innerHTML = '<span class="no">'+(i+1)+'.</span>' + esc(c);
+    if(S.kind==="mock"){
+      if(myAns===i) b.classList.add("picked");
+    } else if(locked){
+      if(i===q.answer-1) b.classList.add("correct");
+      else if(myAns===i) b.classList.add("wrong");
+      else b.classList.add("dim");
+    }
+    b.addEventListener("click", ()=>answerCurrent(i));
+    box.appendChild(b);
+  });
+  const verdict = document.getElementById("sess-verdict");
+  const expl = document.getElementById("sess-expl");
+  if(S.kind==="drill" && locked){
+    const ok = myAns === q.answer-1;
+    verdict.textContent = ok ? "○ 正解" : "× 不正解（正解は "+q.answer+"）";
+    verdict.className = "verdict " + (ok?"ok":"ng");
+    expl.textContent = q.explanation; expl.classList.add("show");
+  } else { verdict.textContent = ""; expl.classList.remove("show"); }
+  const next = document.getElementById("sess-next");
+  if(S.kind==="drill"){
+    next.style.display = locked ? "" : "none";
+    next.textContent = S.idx >= S.list.length-1 ? "結果を見る" : "次の問題へ";
+  } else {
+    next.style.display = "";
+    next.textContent = S.idx >= S.list.length-1 ? "最後の問題です" : "次の問題へ";
+    next.disabled = S.idx >= S.list.length-1;
+    renderNavGrid();
+  }
+}
+function answerCurrent(i){
+  const q = S.list[S.idx];
+  if(S.kind==="drill"){
+    if(S.locked[q.id]) return;
+    S.answers[q.id] = i; S.locked[q.id] = true;
+    recordAttempt(q.id, i === q.answer-1);
+    renderQuestion();
+  } else {
+    S.answers[q.id] = i;
+    renderQuestion();
+  }
+}
+document.getElementById("sess-next").addEventListener("click", ()=>{
+  if(S.idx < S.list.length-1){ S.idx++; renderQuestion(); }
+  else if(S.kind==="drill"){ finishDrill(); }
+});
+document.getElementById("sess-quit").addEventListener("click", ()=>{
+  if(S.kind==="mock" && !confirm("模試を中断しますか？（回答は記録されません）")) return;
+  stopTimer(); S = null; show("home");
+});
+document.getElementById("sess-finish").addEventListener("click", ()=>{
+  const un = S.list.filter(q=>S.answers[q.id]==null).length;
+  if(un>0 && !confirm("未回答が "+un+" 問あります。採点しますか？")) return;
+  finishMock();
+});
+function finishDrill(){
+  const list = S.list;
+  let c = 0; const per = {};
+  list.forEach(q=>{ const ok = S.answers[q.id] === q.answer-1; if(ok) c++; per[q.subject] = per[q.subject]||[0,0]; per[q.subject][1]++; if(ok) per[q.subject][0]++; });
+  let html = "<h2>ドリル結果</h2><p style='font-size:1.3rem; font-weight:800;'>" + c + " / " + list.length + " 問 正解（" + Math.round(c/list.length*100) + "%）</p>";
+  SUBJECTS.forEach(s=>{ if(per[s]) html += '<div class="kv"><span>'+s+'</span><strong>'+per[s][0]+' / '+per[s][1]+'</strong></div>'; });
+  html += '<button class="btn primary" onclick="show(\'drill\')">ドリル設定に戻る</button><button class="btn" onclick="show(\'home\')">ホームへ</button>';
+  document.getElementById("result-body").innerHTML = html;
+  S = null; show("result");
+}
+
+/* ---------- 模試 ---------- */
+document.getElementById("mock-start").addEventListener("click", ()=>{
+  let list = [];
+  SUBJECTS.forEach(s=>{
+    const pool = shuffle(QUESTIONS.filter(q=>q.subject===s));
+    list = list.concat(pool.slice(0, MOCK_COUNT[s]));
+  });
+  startSession("mock", list, "模擬試験");
+});
+function finishMock(){
+  if(!S || S.kind!=="mock") return;
+  stopTimer();
+  const list = S.list; const per = {}; let total = 0;
+  list.forEach(q=>{
+    const ok = S.answers[q.id] === q.answer-1;
+    if(ok) total++;
+    per[q.subject] = per[q.subject]||[0,0]; per[q.subject][1]++; if(ok) per[q.subject][0]++;
+    recordAttempt(q.id, ok);
+  });
+  const passAll = SUBJECTS.every(s=>per[s][0] >= PASS_LINE[s]);
+  store.mocks.push({date:new Date().toISOString(), total:total, per:per, pass:passAll});
+  saveStore();
+  let html = "<h2>模試結果</h2><p style='font-size:1.3rem; font-weight:800;'>" + total + " / 35 問 正解</p>";
+  SUBJECTS.forEach(s=>{
+    const p = per[s][0] >= PASS_LINE[s];
+    html += '<div class="kv"><span>'+s+'（合格ライン '+PASS_LINE[s]+'問）</span><strong>'+per[s][0]+' / '+per[s][1]+'　<span class="'+(p?"pass":"fail")+'">'+(p?"合格":"足切り")+'</span></strong></div>';
+  });
+  html += '<p style="font-size:1.15rem;">総合判定：<span class="'+(passAll?"pass":"fail")+'">'+(passAll?"合格":"不合格（科目別60%未達）")+'</span></p>';
+  html += "<h3>全問レビュー</h3>";
+  list.forEach((q,i)=>{
+    const my = S.answers[q.id]; const ok = my === q.answer-1;
+    html += '<div class="review-item"><div class="qmeta"><span class="tag subj '+SUBJ_CLASS[q.subject]+'">'+q.subject+'</span><span class="tag">問'+(i+1)+'</span><strong class="'+(ok?"pass":"fail")+'">'+(ok?"○":"×")+'</strong></div>'+
+      '<div style="font-weight:700; line-height:1.55;">'+esc(q.question)+'</div>'+
+      '<p class="small" style="margin:6px 0;">あなたの回答：'+(my==null?"（未回答）":(my+1)+". "+esc(q.choices[my]))+'<br>正解：'+q.answer+". "+esc(q.choices[q.answer-1])+'</p>'+
+      '<div class="expl show">'+esc(q.explanation)+'</div></div>';
+  });
+  html += '<button class="btn primary" onclick="show(\'home\')">ホームへ</button>';
+  document.getElementById("result-body").innerHTML = html;
+  S = null; show("result");
+}
+</script>
+
+<script>
+"use strict";
+/* ---------- 計算ドリル ---------- */
+const calcSel = {type:"mix"};
+chipGroup("calc-type","type",calcSel, null);
+function renderCalcStat(){
+  const c = store.calc;
+  document.getElementById("calc-stat").textContent = (c.c+c.w) ? c.c+" / "+(c.c+c.w)+" 正解（"+Math.round(c.c/(c.c+c.w)*100)+"%）" : "—";
+}
+function uniqChoices(correct, cands){
+  const set = [correct];
+  for(const v of cands){ if(set.length>=5) break; if(v>0 && set.indexOf(v)<0) set.push(v); }
+  const step = correct>=100 ? Math.round(correct*0.05) : (correct>=10 ? 2 : 1);
+  for(let f=1; set.length<5 && f<30; f++){
+    const up = Math.round((correct + step*f)*10)/10, dn = Math.round((correct - step*f)*10)/10;
+    if(set.indexOf(up)<0) set.push(up);
+    if(set.length<5 && dn>0 && set.indexOf(dn)<0) set.push(dn);
+  }
+  return shuffle(set.slice(0,5));
+}
+function fmtNum(x){ return x.toLocaleString("ja-JP"); }
+const VAPOR = [["メタノール",32],["エタノール",46],["アセトン",58],["酢酸エチル",88],["ジエチルエーテル",74],["二硫化炭素",76],["ベンゼン",78],["トルエン",92],["キシレン",106],["酢酸",60]];
+function genVapor(){
+  const [name, mw] = VAPOR[Math.floor(Math.random()*VAPOR.length)];
+  if(Math.random()<0.5){
+    const vd = Math.round(mw/29*10)/10;
+    const cs = uniqChoices(vd, [Math.round((vd+0.4)*10)/10, Math.round((vd-0.4)*10)/10, Math.round((vd+0.9)*10)/10, Math.round((vd-0.9)*10)/10, Math.round(mw/28*10)/10]);
+    return {q:name+"の蒸気比重として、正しいものはどれか。（分子量 "+mw+"、空気の平均分子量 29）",
+      choices: cs.map(v=>v.toFixed(1)), answer: cs.indexOf(vd),
+      expl:"蒸気比重 ＝ 分子量 ÷ 29（空気の平均分子量）\n"+mw+" ÷ 29 ＝ "+(mw/29).toFixed(2)+" ≒ "+vd.toFixed(1)+"\n蒸気比重が1より大きい＝蒸気は空気より重く、低所にたまる。"};
+  }
+  const vd = Math.round(mw/29*10)/10;
+  const cs = uniqChoices(mw, [mw+6, mw-6, mw+12, mw-3, Math.round(vd*28)]);
+  return {q:name+"の蒸気比重は "+vd.toFixed(1)+" である。分子量として正しいものはどれか。",
+    choices: cs.map(v=>String(v)), answer: cs.indexOf(mw),
+    expl:"分子量 ＝ 蒸気比重 × 29\n"+vd.toFixed(1)+" × 29 ＝ "+(vd*29).toFixed(1)+" ≒ "+mw+"\n（蒸気比重 ＝ 分子量 ÷ 29 の逆算）"};
+}
+const DQ = [["ガソリン（第1石油類・非水溶性）",200],["ベンゼン（第1石油類・非水溶性）",200],["アセトン（第1石油類・水溶性）",400],["エタノール（アルコール類）",400],["灯油（第2石油類・非水溶性）",1000],["軽油（第2石油類・非水溶性）",1000],["重油（第3石油類・非水溶性）",2000],["ギヤー油（第4石油類）",6000],["ジエチルエーテル（特殊引火物）",50]];
+function fmtMult(k){ return (Math.round(k*10)/10).toString()+"倍"; }
+function genMultiple(){
+  if(Math.random()<0.45){
+    const a = DQ[Math.floor(Math.random()*DQ.length)];
+    let b = DQ[Math.floor(Math.random()*DQ.length)];
+    if(b===a) b = DQ[(DQ.indexOf(a)+1)%DQ.length];
+    const k1 = [0.5,1,2,3][Math.floor(Math.random()*4)], k2 = [0.5,1,2,4][Math.floor(Math.random()*4)];
+    const total = k1+k2;
+    const cs = uniqChoices(total, [total+1, total-0.5, k1, k2, total*2]);
+    return {q:"次の2品目を同一施設で貯蔵する場合、指定数量の倍数の合計はどれか。\n・"+a[0]+"："+fmtNum(a[1]*k1)+"L\n・"+b[0]+"："+fmtNum(b[1]*k2)+"L",
+      choices: cs.map(fmtMult), answer: cs.indexOf(total),
+      expl:"倍数は品目ごとに計算して合計する。\n"+a[0]+"："+fmtNum(a[1]*k1)+"L ÷ "+fmtNum(a[1])+"L ＝ "+fmtMult(k1)+"\n"+b[0]+"："+fmtNum(b[1]*k2)+"L ÷ "+fmtNum(b[1])+"L ＝ "+fmtMult(k2)+"\n合計 ＝ "+fmtMult(total)};
+  }
+  const [name, dq] = DQ[Math.floor(Math.random()*DQ.length)];
+  const k = [0.2,0.4,0.5,1,1.5,2,2.5,3,4,5,6,8,10][Math.floor(Math.random()*13)];
+  const qty = dq*k;
+  const cs = uniqChoices(k, [k*2, Math.round(k/2*10)/10, k+1, k+0.5, Math.round((k-0.5)*10)/10]);
+  return {q:name+" を "+fmtNum(qty)+"L 貯蔵している。指定数量（"+fmtNum(dq)+"L）に対する倍数はどれか。",
+    choices: cs.map(fmtMult), answer: cs.indexOf(k),
+    expl:"倍数 ＝ 貯蔵量 ÷ 指定数量\n"+fmtNum(qty)+"L ÷ "+fmtNum(dq)+"L ＝ "+fmtMult(k)+"\n（倍数が1以上で危険物施設の規制対象、1/5以上1未満は少量危険物）"};
+}
+const HEAT = [["水",4.2],["エタノール",2.4],["灯油",2.1],["鉄",0.45],["アルミニウム",0.90],["銅",0.39]];
+function fmtQ(j){
+  if(j>=10000) return fmtNum(Math.round(j/100)/10)+" kJ";
+  return fmtNum(Math.round(j))+" J";
+}
+function genHeat(){
+  const [name, c] = HEAT[Math.floor(Math.random()*HEAT.length)];
+  const m = [100,200,250,500,1000,2000][Math.floor(Math.random()*6)];
+  const dT = [10,15,20,25,30,40,50,60,80][Math.floor(Math.random()*9)];
+  if(Math.random()<0.4){
+    const Q = m*c*dT;
+    const cs = uniqChoices(dT, [dT+10, dT-10, dT*2, Math.round(dT/2), dT+20]);
+    return {q:name+" "+fmtNum(m)+"g に "+fmtQ(Q)+" の熱量を与えた。温度上昇は何℃か。（比熱 "+c+" J/(g・℃)、熱の出入りは考えない）",
+      choices: cs.map(v=>v+"℃"), answer: cs.indexOf(dT),
+      expl:"Q ＝ m × c × ΔT より ΔT ＝ Q ÷ (m × c)\n"+fmtQ(Q)+" ＝ "+fmtNum(Math.round(Q))+" J として、"+fmtNum(Math.round(Q))+" ÷ ("+fmtNum(m)+" × "+c+") ＝ "+dT+"℃"};
+  }
+  const Q = m*c*dT;
+  const other = HEAT[(HEAT.indexOf(HEAT.find(h=>h[0]===name))+1)%HEAT.length];
+  const cs = uniqChoices(Q, [m*c*(dT+10), m*other[1]*dT, Q/10, Q*2, m*c*(dT-5)]);
+  return {q:name+" "+fmtNum(m)+"g を "+dT+"℃ 上昇させるのに必要な熱量はどれか。（比熱 "+c+" J/(g・℃)）",
+    choices: cs.map(fmtQ), answer: cs.indexOf(Q),
+    expl:"熱量 Q ＝ 質量 m × 比熱 c × 温度変化 ΔT\nQ ＝ "+fmtNum(m)+"g × "+c+" J/(g・℃) × "+dT+"℃ ＝ "+fmtNum(Math.round(Q))+" J ＝ "+fmtQ(Q)};
+}
+const GEN = {vapor:genVapor, multiple:genMultiple, heat:genHeat};
+let calcQ = null;
+function newCalc(){
+  const t = calcSel.type==="mix" ? ["vapor","multiple","heat"][Math.floor(Math.random()*3)] : calcSel.type;
+  calcQ = GEN[t]();
+  document.getElementById("calc-area").style.display = "";
+  document.getElementById("calc-q").textContent = calcQ.q;
+  document.getElementById("calc-verdict").textContent = "";
+  document.getElementById("calc-expl").classList.remove("show");
+  document.getElementById("calc-next").style.display = "none";
+  const box = document.getElementById("calc-choices"); box.innerHTML = "";
+  calcQ.choices.forEach((c,i)=>{
+    const b = document.createElement("button");
+    b.className = "choice"; b.innerHTML = '<span class="no">'+(i+1)+'.</span>'+esc(c);
+    b.addEventListener("click", ()=>{
+      if(!calcQ || calcQ.done) return; calcQ.done = true;
+      const ok = i===calcQ.answer;
+      if(ok) store.calc.c++; else store.calc.w++;
+      saveStore(); renderCalcStat();
+      box.querySelectorAll(".choice").forEach((el,j)=>{
+        if(j===calcQ.answer) el.classList.add("correct");
+        else if(j===i) el.classList.add("wrong");
+        else el.classList.add("dim");
+      });
+      const v = document.getElementById("calc-verdict");
+      v.textContent = ok ? "○ 正解" : "× 不正解（正解は "+(calcQ.answer+1)+"）";
+      v.className = "verdict "+(ok?"ok":"ng");
+      const e = document.getElementById("calc-expl");
+      e.textContent = calcQ.expl; e.classList.add("show");
+      document.getElementById("calc-next").style.display = "";
+    });
+    box.appendChild(b);
+  });
+}
+document.getElementById("calc-start").addEventListener("click", newCalc);
+document.getElementById("calc-next").addEventListener("click", newCalc);
+
+/* ---------- 暗記タブ ---------- */
+document.getElementById("memo-tabs").querySelectorAll(".chip").forEach(ch=>ch.addEventListener("click", ()=>{
+  document.getElementById("memo-tabs").querySelectorAll(".chip").forEach(c=>c.classList.remove("on"));
+  ch.classList.add("on");
+  document.querySelectorAll(".memo-sec").forEach(s=>s.classList.remove("active"));
+  document.getElementById("memo-"+ch.dataset.v).classList.add("active");
+  window.scrollTo(0,0);
+}));
+
+/* ---------- 記録 ---------- */
+function renderRecords(){
+  const attempted = Object.keys(store.att).length;
+  let tc=0, tw=0; Object.values(store.att).forEach(a=>{ tc+=a.c; tw+=a.w; });
+  const best = store.mocks.length ? Math.max.apply(null, store.mocks.map(m=>m.total)) : null;
+  document.getElementById("records-summary").innerHTML =
+    '<div class="kv"><span>演習した問題</span><strong>'+attempted+' / '+QUESTIONS.length+' 問</strong></div>'+
+    '<div class="kv"><span>通算正答率</span><strong>'+((tc+tw)? Math.round(tc/(tc+tw)*100)+"%（"+tc+"/"+(tc+tw)+"）":"—")+'</strong></div>'+
+    '<div class="kv"><span>しおり</span><strong>'+store.bm.length+' 問</strong></div>'+
+    '<div class="kv"><span>計算ドリル</span><strong>'+((store.calc.c+store.calc.w)? store.calc.c+"/"+(store.calc.c+store.calc.w)+" 正解":"—")+'</strong></div>'+
+    '<div class="kv"><span>模試</span><strong>'+store.mocks.length+' 回'+(best!==null?"（最高 "+best+"/35）":"")+'</strong></div>';
+  // 論点別
+  const tagAgg = {};
+  QUESTIONS.forEach(q=>{
+    const a = store.att[q.id]; if(!a) return;
+    q.topic_tags.forEach(t=>{ const g = tagAgg[t]||(tagAgg[t]={c:0,w:0}); g.c+=a.c; g.w+=a.w; });
+  });
+  const rows = Object.keys(tagAgg).map(t=>({t:t, c:tagAgg[t].c, w:tagAgg[t].w, acc: Math.round(tagAgg[t].c/(tagAgg[t].c+tagAgg[t].w)*100)}))
+    .sort((a,b)=> a.acc-b.acc || (b.c+b.w)-(a.c+a.w));
+  document.getElementById("records-topics").innerHTML = rows.length ?
+    '<div class="scrollx"><table><tr><th>論点</th><th class="num">回答</th><th class="num">正答率</th></tr>'+
+    rows.map(r=>'<tr><td>'+esc(r.t)+'</td><td class="num">'+(r.c+r.w)+'</td><td class="num">'+r.acc+'%</td></tr>').join("")+'</table></div>'
+    : '<p class="small">まだ記録がありません。ドリルを解くと論点別の正答率がここに出ます。</p>';
+  // 未克服の誤答
+  const wrong = QUESTIONS.filter(q=>{ const a=store.att[q.id]; return a && a.last==="w"; })
+    .sort((a,b)=> store.att[b.id].w - store.att[a.id].w);
+  document.getElementById("records-wrong").innerHTML = wrong.length ?
+    wrong.slice(0,30).map(q=>'<div class="kv"><span><span class="tag subj '+SUBJ_CLASS[q.subject]+'">'+q.subject+'</span> '+esc(q.question.slice(0,40))+'…</span><strong>×'+store.att[q.id].w+'</strong></div>').join("") +
+    '<button class="btn primary" id="wrong-drill">誤答だけドリルで復習する</button>'
+    : '<p class="small">未克服の誤答はありません。</p>';
+  const wd = document.getElementById("wrong-drill");
+  if(wd) wd.addEventListener("click", ()=>{
+    drillSel.subject="all"; drillSel.topic="all"; drillSel.mode="wrong"; drillSel.count=0;
+    setChip("drill-subject","all"); setChip("drill-mode","wrong"); setChip("drill-count","0");
+    show("drill");
+  });
+  // 模試履歴
+  document.getElementById("records-mocks").innerHTML = store.mocks.length ?
+    store.mocks.slice().reverse().map(m=>{
+      const d = new Date(m.date);
+      const per = SUBJECTS.map(s=>s+" "+m.per[s][0]+"/"+m.per[s][1]).join("・");
+      return '<div class="kv"><span>'+d.getFullYear()+'/'+(d.getMonth()+1)+'/'+d.getDate()+'<br><span class="small">'+per+'</span></span><strong>'+m.total+'/35 <span class="'+(m.pass?"pass":"fail")+'">'+(m.pass?"合格":"不合格")+'</span></strong></div>';
+    }).join("")
+    : '<p class="small">模試の履歴はまだありません。</p>';
+}
+document.getElementById("records-reset").addEventListener("click", ()=>{
+  if(!confirm("学習記録（回答履歴・しおり・模試結果）をすべて消しますか？")) return;
+  store = {att:{}, bm:[], mocks:[], calc:{c:0,w:0}}; saveStore(); renderRecords(); alert("記録を消去しました。");
+});
+
+/* ---------- 初期化 ---------- */
+renderHome();
+</script>
+</body>
+</html>
